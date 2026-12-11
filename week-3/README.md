@@ -32,3 +32,6 @@ See each folder's README for the API contract, test scenarios, "model vs code" r
 - Done: Postman-style and browser screenshots (real restart, 502 state, two chat IDs, refresh behaviour) are in each `evidence/screenshots/`, with demo videos for 02 and 03 (live local runs, in-memory MongoDB).
 - Done: 03 on Atlas — `atlas-run-*` screenshots (including a real server process restart reopening history from Atlas) and an Atlas data view (`evidence/atlas-records.md`, `evidence/screenshots/atlas-data-explorer.png`) queried live with the Node driver, showing the `{ conversationId: 1, createdAt: 1, _id: 1 }` index. It is a driver-rendered view, not a screenshot of the Atlas web UI or the Compass GUI.
 - Milestones: tagged week3-01..03 (see git tags).
+
+## MongoDB Atlas
+The MongoDB-backed apps in this week ran on a MongoDB Atlas M0 cluster. For cluster setup, `MONGO_URI` values and **allowing a new IP address** (`atlas accessLists create <your-ip> --type ipAddress`) when you change network, see [Running the MongoDB apps on Atlas](../README.md#running-the-mongodb-apps-on-atlas).
