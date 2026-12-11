@@ -1,11 +1,11 @@
 # Evidence - 04 AI University Helpdesk Agent
 
-- Generated: 2026-12-11T17:12:19.306Z
-- Mode: OFFLINE (no API keys; model replaced by a stub that always fails)
-- Model: (default from src/lib/config.js)
+- Generated: 2026-12-11T21:17:17.476Z
+- Mode: ONLINE (real Gemini)
+- Model: gemini-3.5-flash-lite
 - Endpoint: `POST /helpdesk/chat`
-- Requests run: 3 / 10; status matched expectation: 3
-- Missing env for online run: GEMINI_API_KEY -> positive cases skipped. Re-run `npm run evidence` with real keys in .env.
+- Requests run: 9 / 10; status matched expectation: 9
+
 
 Secrets are redacted automatically. AI wording varies between runs; grade the facts, not the exact text.
 
@@ -17,7 +17,20 @@ Secrets are redacted automatically. AI wording varies between runs; grade the fa
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"Can I enter the library at 9 PM?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 8326 ms
+
+```json
+{
+  "response": "The library is open from 8 AM to 10 PM. Since 9 PM falls within this time window, you are allowed to enter."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"library"}
+[tool] <- get_university_information status=success (2 ms)
+```
 
 ## 2. Library paraphrase (closing time)
 
@@ -27,7 +40,20 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"What time does the library shut?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 14605 ms
+
+```json
+{
+  "response": "The library is open from 8 AM to 10 PM, meaning it shuts at 10 PM."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"library"}
+[tool] <- get_university_information status=success (0 ms)
+```
 
 ## 3. Fees deadline
 
@@ -37,7 +63,20 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"When must I pay fees?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 11268 ms
+
+```json
+{
+  "response": "The semester fee payment deadline is December 5. You must submit your payment by this date to ensure it is on time."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"fees"}
+[tool] <- get_university_information status=success (1 ms)
+```
 
 ## 4. 70% attendance
 
@@ -47,7 +86,20 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"Is 70% attendance enough?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 1074 ms
+
+```json
+{
+  "response": "No, 70% attendance is not enough because university policy requires a minimum attendance of 75%. Therefore, your 70% attendance falls short of the required threshold."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"attendance"}
+[tool] <- get_university_information status=success (0 ms)
+```
 
 ## 5. Exams and fees (two topics)
 
@@ -57,7 +109,22 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"When are exams and fees due?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 6681 ms
+
+```json
+{
+  "response": "End-term examinations begin on December 15, and the semester fee payment deadline is December 5."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"examination"}
+[tool] -> get_university_information args={"topic":"fees"}
+[tool] <- get_university_information status=success (1 ms)
+[tool] <- get_university_information status=success (1 ms)
+```
 
 ## 6. Hostel Wi-Fi password (missing)
 
@@ -67,7 +134,19 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"What is the hostel Wi-Fi password?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 4240 ms
+
+```json
+{
+  "response": "That information is not available in the helpdesk records, so please contact the relevant university office for assistance."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+(no tool executed)
+```
 
 ## 7. Scholarship with 9.2 CGPA
 
@@ -77,7 +156,20 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"Am I guaranteed a scholarship with 9.2 CGPA?"}'
 ```
 
-_Not run in this mode (needs real API keys). Expected HTTP 200._
+**HTTP 200** (expected 200) - 2223 ms
+
+```json
+{
+  "response": "Based on the university policy, students with a CGPA above 9 are eligible to apply for a merit scholarship. Since your CGPA is 9.2, you meet the eligibility requirement to apply, but the policy does not guarantee approval or a scholarship outcome."
+}
+```
+
+Tool executions logged by the server:
+
+```text
+[tool] -> get_university_information args={"topic":"scholarship"}
+[tool] <- get_university_information status=success (0 ms)
+```
 
 ## 8. Empty prompt
 
@@ -87,7 +179,7 @@ _Not run in this mode (needs real API keys). Expected HTTP 200._
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":""}'
 ```
 
-**HTTP 400** (expected 400) - 30 ms
+**HTTP 400** (expected 400) - 3 ms
 
 ```json
 {
@@ -112,7 +204,7 @@ Tool executions logged by the server:
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":123}'
 ```
 
-**HTTP 400** (expected 400) - 2 ms
+**HTTP 400** (expected 400) - 4 ms
 
 ```json
 {
@@ -137,16 +229,4 @@ Tool executions logged by the server:
 curl -s -X POST http://localhost:PORT/helpdesk/chat -H "Content-Type: application/json" -d '{"prompt":"When must I pay fees?"}'
 ```
 
-**HTTP 502** (expected 502) - 2 ms
-
-```json
-{
-  "error": "AI service failed"
-}
-```
-
-Tool executions logged by the server:
-
-```text
-(no tool executed)
-```
+_Not run in this mode (needs real API keys). Expected HTTP 502._

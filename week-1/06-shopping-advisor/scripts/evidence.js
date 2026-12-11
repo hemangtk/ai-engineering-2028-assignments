@@ -117,7 +117,7 @@ try {
     }
     const before = target.lines.length;
     const res = await post(target.baseUrl, req.body);
-    await sleep(150); // let the server flush its log lines
+    await sleep(Number(process.env.EVIDENCE_DELAY_MS ?? 150)); // flush logs; raise to avoid free-tier rate limits
     const logs = target.lines.slice(before);
     results.push({ ...req, res, logs });
     const ok = res.status === req.expectStatus;

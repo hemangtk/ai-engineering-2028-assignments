@@ -1,11 +1,37 @@
 # Tool execution log - 04 AI University Helpdesk Agent
-# Generated 2026-12-11T17:12:19.307Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+# Generated 2026-12-11T21:17:17.483Z - mode: ONLINE (real Gemini)
+
+=== Library at 9 PM -> HTTP 200
+[tool] -> get_university_information args={"topic":"library"}
+[tool] <- get_university_information status=success (2 ms)
+
+=== Library paraphrase (closing time) -> HTTP 200
+[tool] -> get_university_information args={"topic":"library"}
+[tool] <- get_university_information status=success (0 ms)
+
+=== Fees deadline -> HTTP 200
+[tool] -> get_university_information args={"topic":"fees"}
+[tool] <- get_university_information status=success (1 ms)
+
+=== 70% attendance -> HTTP 200
+[tool] -> get_university_information args={"topic":"attendance"}
+[tool] <- get_university_information status=success (0 ms)
+
+=== Exams and fees (two topics) -> HTTP 200
+[tool] -> get_university_information args={"topic":"examination"}
+[tool] -> get_university_information args={"topic":"fees"}
+[tool] <- get_university_information status=success (1 ms)
+[tool] <- get_university_information status=success (1 ms)
+
+=== Hostel Wi-Fi password (missing) -> HTTP 200
+(no tool executed)
+
+=== Scholarship with 9.2 CGPA -> HTTP 200
+[tool] -> get_university_information args={"topic":"scholarship"}
+[tool] <- get_university_information status=success (0 ms)
 
 === Empty prompt -> HTTP 400
 (no tool executed)
 
 === Non-string prompt -> HTTP 400
 (no tool executed)
-
-=== Simulated upstream failure (offline stub) -> HTTP 502
-Agent invocation failed: offline mode: no model available

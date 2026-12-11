@@ -1,11 +1,50 @@
 # Tool execution log - 05 AI Smart Expense Assistant
-# Generated 2026-12-11T17:11:58.743Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+# Generated 2026-12-11T21:29:41.703Z - mode: ONLINE (real Gemini)
+
+=== Total spent -> HTTP 200
+[tool] -> get_total_expenses args={}
+[tool] <- get_total_expenses status=success (16 ms)
+
+=== Food spending -> HTTP 200
+[tool] -> get_category_expenses args={"category":"food"}
+[tool] <- get_category_expenses status=success (1 ms)
+
+=== Highest category -> HTTP 200
+[tool] -> get_expense_breakdown args={}
+[tool] <- get_expense_breakdown status=success (3 ms)
+
+=== Budget remaining -> HTTP 200
+[tool] -> get_budget_status args={}
+[tool] <- get_budget_status status=success (1 ms)
+
+=== Another INR 8,000 -> HTTP 200
+[tool] -> get_budget_status args={"proposedAmount":8000}
+[tool] <- get_budget_status status=success (1 ms)
+
+=== Combined: highest + remaining -> HTTP 200
+[tool] -> get_expense_breakdown args={}
+[tool] -> get_budget_status args={}
+[tool] <- get_expense_breakdown status=success (1 ms)
+[tool] <- get_budget_status status=success (0 ms)
+
+=== Reduce expenses -> HTTP 200
+[tool] -> get_expense_breakdown args={}
+[tool] <- get_expense_breakdown status=success (1 ms)
+
+=== Unknown category (rent) -> HTTP 200
+[tool] -> get_category_expenses args={"category":"rent"}
+[tool] <- get_category_expenses status=success (1 ms)
+
+=== Bonus: add expense WITHOUT authorization -> HTTP 200
+[tool] -> add_expense args={"category":"food","amount":300}
+[tool] <- add_expense status=success (1 ms)
+
+=== Bonus: add expense WITH authorization -> HTTP 200
+[tool] -> add_expense args={"amount":300,"category":"food"}
+[tool] <- add_expense status=success (1 ms)
 
 === Empty prompt -> HTTP 400
 (no tool executed)
 
 === Non-boolean confirmAddExpense -> HTTP 400
-(no tool executed)
-
-=== Simulated upstream failure (offline stub) -> HTTP 502
 (no tool executed)

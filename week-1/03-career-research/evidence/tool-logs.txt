@@ -1,5 +1,30 @@
 # Tool execution log - 03 AI Career Research Assistant
-# Generated 2026-12-11T17:11:57.359Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+# Generated 2026-12-11T21:16:27.172Z - mode: ONLINE (real Gemini + Tavily)
+
+=== Backend role, Node.js skills (India) -> HTTP 200
+[tool] -> tavily_search args={"query":"junior backend developer job requirements India 2026 skills"}
+[tool] <- tavily_search status=success (1644 ms)
+[agent] searches=1 ok=1 failed=0 urls=5
+
+=== Frontend role, React skills -> HTTP 200
+[tool] -> tavily_search args={"query":"frontend developer fresher jobs India skills requirements"}
+[tool] <- tavily_search status=success (862 ms)
+[agent] searches=1 ok=1 failed=0 urls=5
+
+=== AI Engineer, no AI skills (empty array) -> HTTP 200
+[tool] -> tavily_search args={"query":"AI engineer fresher jobs India skills requirements 2026"}
+[tool] <- tavily_search status=success (1365 ms)
+[agent] searches=1 ok=1 failed=0 urls=5
+
+=== Different location (Berlin) -> HTTP 200
+[tool] -> tavily_search args={"query":"junior backend developer job requirements Berlin 2026 skills"}
+[tool] <- tavily_search status=success (1653 ms)
+[agent] searches=1 ok=1 failed=0 urls=5
+
+=== Bonus: weeksAvailable = 8 -> HTTP 200
+[tool] -> tavily_search args={"query":"full stack developer fresher jobs Bengaluru skills requirements"}
+[tool] <- tavily_search status=success (968 ms)
+[agent] searches=1 ok=1 failed=0 urls=5
 
 === Missing target role -> HTTP 400
 (no tool executed)
@@ -8,7 +33,4 @@
 (no tool executed)
 
 === Invalid weeksAvailable -> HTTP 400
-(no tool executed)
-
-=== Simulated upstream failure (offline stub) -> HTTP 502
 (no tool executed)

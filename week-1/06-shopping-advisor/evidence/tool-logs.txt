@@ -1,11 +1,41 @@
 # Tool execution log - 06 AI Shopping Advisor and Market Comparison Agent
-# Generated 2026-12-11T17:11:59.675Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+# Generated 2026-12-11T21:24:35.727Z - mode: ONLINE (real Gemini + Tavily)
+
+=== Price of MacBook Air -> HTTP 200
+[tool] -> search_product args={"productName":"MacBook Air"}
+[tool] <- search_product status=success (18 ms)
+
+=== Laptops <= INR 60,000 -> HTTP 200
+[tool] -> filter_products args={"maxPrice":60000,"category":"laptop"}
+[tool] <- filter_products status=success (1 ms)
+
+=== Is Dell Inspiron available? -> HTTP 200
+[tool] -> check_stock args={"productName":"Dell Inspiron"}
+[tool] <- check_stock status=success (1 ms)
+
+=== Available 16GB laptop within 60,000 -> HTTP 200
+[tool] -> filter_products args={"minRamGB":16,"maxPrice":60000,"category":"laptop"}
+[tool] <- filter_products status=success (0 ms)
+
+=== Compare ASUS Vivobook with online prices -> HTTP 200
+[tool] -> search_product args={"productName":"ASUS Vivobook"}
+[tool] -> tavily_search args={"query":"ASUS Vivobook price online India"}
+[tool] <- search_product status=success (1 ms)
+[tool] <- tavily_search status=success (1018 ms)
+
+=== Laptop and accessories within 60,000 -> HTTP 200
+[tool] -> filter_products args={"maxPrice":60000,"category":"laptop"}
+[tool] -> filter_products args={"category":"accessories","maxPrice":60000}
+[tool] <- filter_products status=success (1 ms)
+[tool] <- filter_products status=success (1 ms)
+[tool] -> calculate_combined_price args={"budget":60000,"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"productName":"Logitech Mouse","quantity":1},{"quantity":1,"productName":"Mechanical Keyboard"}]}
+[tool] <- calculate_combined_price status=success (2 ms)
+
+=== What is an operating system? -> HTTP 200
+(no tool executed)
 
 === Empty prompt -> HTTP 400
 (no tool executed)
 
 === Missing prompt -> HTTP 400
-(no tool executed)
-
-=== Simulated upstream failure (offline stub) -> HTTP 502
 (no tool executed)
