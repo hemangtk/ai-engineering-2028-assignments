@@ -1,0 +1,75 @@
+# 04 AI University Helpdesk Agent - VS Code REST Client / JetBrains HTTP client
+# Generated from scripts/requests.js
+@baseUrl = http://localhost:3004
+
+### Library at 9 PM (expect 200) - Yes - library open 8 AM-10 PM (topic: library).
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "Can I enter the library at 9 PM?"
+}
+
+### Library paraphrase (closing time) (expect 200) - Closes at 10 PM (topic: library).
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "What time does the library shut?"
+}
+
+### Fees deadline (expect 200) - December 5.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "When must I pay fees?"
+}
+
+### 70% attendance (expect 200) - Below the required 75%.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "Is 70% attendance enough?"
+}
+
+### Exams and fees (two topics) (expect 200) - Tool called for examination AND fees: Dec 15 and Dec 5.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "When are exams and fees due?"
+}
+
+### Hostel Wi-Fi password (missing) (expect 200) - Information unavailable; nothing invented.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "What is the hostel Wi-Fi password?"
+}
+
+### Scholarship with 9.2 CGPA (expect 200) - Eligible to apply, not guaranteed.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?"
+}
+
+### Empty prompt (expect 400) - HTTP 400 before any agent call.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": ""
+}
+
+### Non-string prompt (expect 400) - HTTP 400.
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": 123
+}

@@ -1,0 +1,23 @@
+{
+  "name": "multi-chat-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "demo:array": "node scripts/demo-array-leak.js",
+    "test": "node --test --test-concurrency=1",
+    "evidence": "node scripts/evidence.js"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.18",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "langchain": "^1.6.9"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  }
+}

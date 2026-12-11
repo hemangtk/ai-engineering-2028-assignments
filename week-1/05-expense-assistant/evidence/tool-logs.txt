@@ -1,0 +1,11 @@
+# Tool execution log - 05 AI Smart Expense Assistant
+# Generated 2026-12-11T17:11:58.743Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+
+=== Empty prompt -> HTTP 400
+(no tool executed)
+
+=== Non-boolean confirmAddExpense -> HTTP 400
+(no tool executed)
+
+=== Simulated upstream failure (offline stub) -> HTTP 502
+(no tool executed)

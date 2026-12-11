@@ -1,0 +1,26 @@
+{
+  "name": "studypilot-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "seed": "node scripts/seedGoal.js",
+    "test": "node --test --test-concurrency=1",
+    "evidence": "node scripts/evidence.js"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.18",
+    "@langchain/google-genai": "^2.3.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "langchain": "^1.6.9",
+    "mongoose": "^8.9.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.1.0"
+  }
+}

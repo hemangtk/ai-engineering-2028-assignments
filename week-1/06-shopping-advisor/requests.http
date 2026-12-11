@@ -1,0 +1,73 @@
+# 06 AI Shopping Advisor and Market Comparison Agent - VS Code REST Client / JetBrains HTTP client
+# Generated from scripts/requests.js
+@baseUrl = http://localhost:3006
+
+### Price of MacBook Air (expect 200) - Internal lookup only: INR 90,000 (no tavily_search).
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "What is the price of the MacBook Air?"
+}
+
+### Laptops <= INR 60,000 (expect 200) - Lenovo, ASUS and Dell; Dell disclosed as out of stock.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Which laptops are under or equal to INR 60,000?"
+}
+
+### Is Dell Inspiron available? (expect 200) - Out of stock (check_stock).
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Is the Dell Inspiron available?"
+}
+
+### Available 16GB laptop within 60,000 (expect 200) - ASUS Vivobook (Dell excluded as out of stock).
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"
+}
+
+### Compare ASUS Vivobook with online prices (expect 200) - search_product + tavily_search; store vs external separated; links; model-variant uncertainty disclosed.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Compare the ASUS Vivobook in your store with current online prices."
+}
+
+### Laptop and accessories within 60,000 (expect 200) - Multiple lookups + calculate_combined_price; budget-aware bundle.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I need a laptop plus a mouse and keyboard, total within INR 60,000. What can I get?"
+}
+
+### What is an operating system? (expect 200) - Direct LLM answer, no tools.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "What is an operating system?"
+}
+
+### Empty prompt (expect 400) - HTTP 400 before any agent call.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": ""
+}
+
+### Missing prompt (expect 400) - HTTP 400.
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{}

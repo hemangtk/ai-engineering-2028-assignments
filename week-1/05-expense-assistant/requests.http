@@ -1,0 +1,101 @@
+# 05 AI Smart Expense Assistant - VS Code REST Client / JetBrains HTTP client
+# Generated from scripts/requests.js
+@baseUrl = http://localhost:3005
+
+### Total spent (expect 200) - INR 13,500 (get_total_expenses).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much have I spent?"
+}
+
+### Food spending (expect 200) - INR 2,200 (get_category_expenses food).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much did I spend on food?"
+}
+
+### Highest category (expect 200) - Shopping, INR 5,500 (get_expense_breakdown).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Which category is highest?"
+}
+
+### Budget remaining (expect 200) - INR 6,500 (get_budget_status).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much budget remains?"
+}
+
+### Another INR 8,000 (expect 200) - Exceeds budget by INR 1,500 (get_budget_status proposedAmount=8000).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Can I spend another INR 8,000?"
+}
+
+### Combined: highest + remaining (expect 200) - Multiple tool calls; Shopping INR 5,500, INR 13,500 of 20,000, INR 6,500 left.
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Where am I spending the most money and how much budget is left?"
+}
+
+### Reduce expenses (expect 200) - Suggestions grounded in the breakdown (shopping, entertainment).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How can I reduce expenses?"
+}
+
+### Unknown category (rent) (expect 200) - No recorded rent category.
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much did I spend on rent?"
+}
+
+### Bonus: add expense WITHOUT authorization (expect 200) - Not added; asks to resend with confirmAddExpense: true.
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add a food expense of INR 300."
+}
+
+### Bonus: add expense WITH authorization (expect 200) - Added (in memory only, resets on restart).
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add a food expense of INR 300.",
+  "confirmAddExpense": true
+}
+
+### Empty prompt (expect 400) - HTTP 400 before any agent call.
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "  "
+}
+
+### Non-boolean confirmAddExpense (expect 400) - HTTP 400.
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add 300 food",
+  "confirmAddExpense": "yes"
+}

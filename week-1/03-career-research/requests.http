@@ -1,0 +1,111 @@
+# 03 AI Career Research Assistant - VS Code REST Client / JetBrains HTTP client
+# Generated from scripts/requests.js
+@baseUrl = http://localhost:3003
+
+### Backend role, Node.js skills (India) (expect 200) - Backend-specific roadmap; tavily_search executed; real source URLs.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "MongoDB"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### Frontend role, React skills (expect 200) - Frontend-specific roadmap.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Frontend Developer",
+  "currentSkills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### AI Engineer, no AI skills (empty array) (expect 200) - Beginner-friendly plan.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### Different location (Berlin) (expect 200) - Location-relevant research (searches mention Berlin/Germany).
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [
+    "Java",
+    "Spring Boot"
+  ],
+  "experienceLevel": "Junior",
+  "location": "Berlin, Germany"
+}
+
+### Bonus: weeksAvailable = 8 (expect 200) - Roadmap adapted to 8 weeks.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Full Stack Developer",
+  "currentSkills": [
+    "JavaScript",
+    "React",
+    "Node.js"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "Bengaluru, India",
+  "weeksAvailable": 8
+}
+
+### Missing target role (expect 400) - HTTP 400 before any agent call.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "currentSkills": [
+    "JavaScript"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### currentSkills not an array (expect 400) - HTTP 400.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": "Node.js",
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### Invalid weeksAvailable (expect 400) - HTTP 400.
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 0
+}

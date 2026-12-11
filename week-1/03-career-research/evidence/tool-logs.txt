@@ -1,0 +1,14 @@
+# Tool execution log - 03 AI Career Research Assistant
+# Generated 2026-12-11T17:11:57.359Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+
+=== Missing target role -> HTTP 400
+(no tool executed)
+
+=== currentSkills not an array -> HTTP 400
+(no tool executed)
+
+=== Invalid weeksAvailable -> HTTP 400
+(no tool executed)
+
+=== Simulated upstream failure (offline stub) -> HTTP 502
+(no tool executed)

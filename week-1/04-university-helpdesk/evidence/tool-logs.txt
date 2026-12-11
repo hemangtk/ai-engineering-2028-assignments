@@ -1,0 +1,11 @@
+# Tool execution log - 04 AI University Helpdesk Agent
+# Generated 2026-12-11T17:12:19.307Z - mode: OFFLINE (no API keys; model replaced by a stub that always fails)
+
+=== Empty prompt -> HTTP 400
+(no tool executed)
+
+=== Non-string prompt -> HTTP 400
+(no tool executed)
+
+=== Simulated upstream failure (offline stub) -> HTTP 502
+Agent invocation failed: offline mode: no model available
