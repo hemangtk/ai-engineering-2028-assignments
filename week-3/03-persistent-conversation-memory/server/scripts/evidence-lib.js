@@ -31,6 +31,7 @@ export function installRecordingModel() {
     isReal,
     calls: [],
     fail: false,
+    lastCall: 0,
     async invoke(messages) {
       recorder.calls.push({
         roles: messages.map((m) => m.role),
@@ -40,7 +41,22 @@ export function installRecordingModel() {
           .map((m) => `${m.role}: ${short(m.content)}`),
       });
       if (recorder.fail) throw new Error("Simulated provider failure (evidence script)");
-      if (real) return real.invoke(messages);
+      if (real) {
+        // Free tier: space real calls (EVIDENCE_MODEL_GAP_MS, default 12 s) and retry once after 60 s.
+        const gap = Number(process.env.EVIDENCE_MODEL_GAP_MS ?? 12000);
+        for (let attempt = 1; ; attempt++) {
+          const wait = recorder.lastCall + gap - Date.now();
+          if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+          recorder.lastCall = Date.now();
+          try {
+            return await real.invoke(messages);
+          } catch (err) {
+            if (attempt >= 2) throw err;
+            console.warn("Model call failed, retrying in 60 s:", err.message);
+            await new Promise((r) => setTimeout(r, 60000));
+          }
+        }
+      }
       const earlier = messages.slice(1, -1).filter((m) => m.role === "user");
       const recalled = earlier.length
         ? ` Earlier user messages I can see: ${earlier.map((m) => `"${short(m.content, 50)}"`).join("; ")}.`

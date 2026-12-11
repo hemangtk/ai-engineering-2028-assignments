@@ -6,7 +6,7 @@ client (Assignment 02's UI) reopens saved chats after a browser refresh.
 
 ## Submission checklist (Week 3)
 
-- [ ] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the MongoDB milestone; 01 (Array/Map) and 02 (UI) stay separate; commit/tag it (student action)
+- [x] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the MongoDB milestone; 01 (Array/Map) and 02 (UI) stay separate; tagged week3-01..03 (see git tags)
 - [x] Code, package manifests, `.env.example`, `.gitignore`, README with run instructions and API contracts — `server/`, `client/`, this README
 - [x] Memory-enabled behaviour and at least two conversation IDs — [evidence/persistence-scenarios.md](evidence/persistence-scenarios.md) (`ev-*-a`, `ev-*-b`)
 - [x] Restart persistence — "Restart backend and reuse the ID" in the evidence file (disconnect/reconnect + new app instance); test `restart: new app instance ...` — [x] real stop/start of the server process (`npm start`) with a real key and the same MongoDB: `evidence/screenshots/04-reopened-after-server-restart.png`, `05-follow-up-after-restart-uses-history.png`
@@ -14,7 +14,7 @@ client (Assignment 02's UI) reopens saved chats after a browser refresh.
 - [x] At least five test cases incl. invalid input and failed responses — 13 automated tests; evidence file has 400, 404, 502 and DB-down 500 cases
 - [x] Synthetic database records and explanation of history retrieval/transformation — "Synthetic database records" section of the evidence file; [History retrieval](#how-history-is-retrieved-and-turned-into-model-messages) below
 - [x] Sanitized browser evidence from a **real-key** run — 8 screenshots in [`evidence/screenshots/`](evidence/screenshots/) (two chats, reopen after refresh, reopen after server restart, follow-up uses stored history, 502 not saved, backend down) and a 33 s demo video [`evidence/demo.webm`](evidence/demo.webm). See [Screenshots](#screenshots).
-- [ ] Compass/Atlas screenshots from a **real-database** run (student action) — the screenshots above use an in-memory MongoDB, so there is no Compass/Atlas view yet
+- [x] Compass/Atlas screenshots from a **real-database** run — MongoDB Atlas M0 cluster `ai-assignments` (ap-south-1), database `code_tutor_w3a3`: `npm run evidence` and the real server + bonus client ran against Atlas, including a real server process restart that reopens history from Atlas ([Atlas run](#atlas-run)). The stored conversations/messages and the `{ conversationId: 1, createdAt: 1, _id: 1 }` index are shown in [`evidence/atlas-records.md`](evidence/atlas-records.md) and `evidence/screenshots/atlas-data-explorer.png`, a view rendered from live Node-driver queries (not a screenshot of the Atlas web UI or the Compass GUI)
 - [x] Remaining limits explained: authorization, concurrent turns, growing context (RAM lifetime is solved here; see Limitations)
 
 ## Screenshots
@@ -28,6 +28,23 @@ Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-fl
 ![502: turn not saved](evidence/screenshots/06-502-error-not-saved.png)
 
 Demo video (33 s): [`evidence/demo.webm`](evidence/demo.webm) — open saved chats, new chat, server restart, reopen.
+
+### Atlas run
+
+On 2026-12-12 the app was run against **MongoDB Atlas** (M0 cluster `ai-assignments`, ap-south-1, database
+`code_tutor_w3a3`; `MONGO_URI=mongodb+srv://<user>:<password>@ai-assignments.<id>.mongodb.net/code_tutor_w3a3` in the
+gitignored `server/.env`): `npm run evidence` (the committed evidence file), then `npm start` + the bonus client driven
+with Playwright. The backend process was really stopped and started again (`npm start`, new PID) between screenshots 01
+and 02; after the restart the chat list and transcript were reloaded from Atlas and a follow-up used the stored history.
+Screenshots: `atlas-run-01-chat-saved-to-atlas.png`, `atlas-run-02-reopened-after-server-restart.png`,
+`atlas-run-03-follow-up-uses-atlas-history.png`. Afterwards the database was queried live with the Node driver
+(collections, counts, `collection.indexes()`, newest documents) and rendered as an Atlas Data Explorer–style page —
+[`evidence/atlas-records.md`](evidence/atlas-records.md) has the same data as text. This is not the Atlas web UI or
+Compass: GUI apps could not be driven here.
+
+![Atlas data (driver-rendered view)](evidence/screenshots/atlas-data-explorer.png)
+
+![Atlas run: reopened after a real server restart](evidence/screenshots/atlas-run-02-reopened-after-server-restart.png)
 
 ## Setup and run (Node 20+)
 
@@ -133,7 +150,7 @@ The old Map-only tests from 01 were replaced by these database tests (01 keeps i
 
 ## Test evidence
 
-`npm run evidence` writes [evidence/persistence-scenarios.md](evidence/persistence-scenarios.md): sanitized request/response pairs, model-input traces (roles, counts, short synthetic previews), DB counts after each step and the synthetic Conversation/Message documents. Keys and URI credentials are redacted. The committed file is a **mock-model run against an in-memory MongoDB**. The student must re-run it with a real `GEMINI_API_KEY` and their own `MONGO_URI`, and capture Postman/browser and Compass/Atlas screenshots (including a real backend restart and the bonus client reopening chats after refresh).
+`npm run evidence` writes [evidence/persistence-scenarios.md](evidence/persistence-scenarios.md): sanitized request/response pairs, model-input traces (roles, counts, short synthetic previews), DB counts after each step and the synthetic Conversation/Message documents. Keys and URI credentials are redacted. The committed file is a **real Gemini run against MongoDB Atlas** (database `code_tutor_w3a3`). Browser screenshots (including real backend restarts and the bonus client reopening chats after refresh) are in `evidence/screenshots/`, and the Atlas data view is `atlas-data-explorer.png` / [`atlas-records.md`](evidence/atlas-records.md).
 
 ## Brief requirements checklist (secondary)
 
@@ -144,5 +161,5 @@ The old Map-only tests from 01 were replaced by these database tests (01 keeps i
 - [x] Store the successful pair after generation; awaited before success — `controllers/tutor.js`
 - [x] 400 / 404 / 502 / 500 — tests 6, 8, 9, 10, 11
 - [x] List and messages GET endpoints without model calls; IDs documented as not ownership — `controllers/conversations.js`
-- [x] Bonus: React chat list reopens chats after refresh — `client/src/App.jsx` (`useEffect` + `selectChat`) — [ ] browser screenshot (student action)
+- [x] Bonus: React chat list reopens chats after refresh — `client/src/App.jsx` (`useEffect` + `selectChat`) — [x] browser screenshots: `evidence/screenshots/03-reopened-after-page-refresh.png`, `atlas-run-02-reopened-after-server-restart.png`
 - [x] Acceptance rows (fresh ID, second turn, restart, different ID, list, read/404, provider failure, DB unavailable) — tests 1–10 and the evidence file

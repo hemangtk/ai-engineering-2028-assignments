@@ -9,10 +9,10 @@ and **explicitly approves** it. Approved feedback is stored separately from the 
 - [x] Separate folder for this assignment — `week-2/03-ai-project-reviewer/`
 - [x] Source code, package manifests (`server/`, `client/` + lockfiles), `.gitignore`, `server/.env.example`, setup README with API contracts (this file)
 - [x] At least five tested scenarios, including negative cases — see [Test scenarios](#test-scenarios); automated in `server/test/reviewer.api.test.js`
-- [x] Sanitized request/response evidence — [`evidence/api-scenarios.md`](evidence/api-scenarios.md), produced by `npm run evidence` (**currently a mock model run**)
+- [x] Sanitized request/response evidence — [`evidence/api-scenarios.md`](evidence/api-scenarios.md), produced by `npm run evidence` (**real Gemini run against MongoDB Atlas**, database `project_reviewer_w2a3`)
 - [x] Real-key evidence and dashboard screenshots: draft generation, edit and approve, the 409 on a second approval, and a refresh — 7 screenshots in [`evidence/screenshots/`](evidence/screenshots/) and a 33 s demo video [`evidence/demo.webm`](evidence/demo.webm). See [Screenshots](#screenshots).
-- [x] Evidence of MongoDB persistence — document counts and the submission status after approval are in `evidence/api-scenarios.md` (in-memory MongoDB)
-- [ ] Evidence of real model invocation and persistence in your own database (student action) — the screenshots use a real Gemini key but an in-memory MongoDB, not your own Atlas/local database
+- [x] Evidence of MongoDB persistence — document counts and the submission status after approval are in `evidence/api-scenarios.md` (MongoDB Atlas)
+- [x] Evidence of real model invocation and persistence in your own database — MongoDB Atlas M0 cluster `ai-assignments` (ap-south-1), database `project_reviewer_w2a3`: `npm run evidence` and the real server + Vite client ran against Atlas ([Atlas run](#atlas-run)); the stored data is shown in [`evidence/atlas-records.md`](evidence/atlas-records.md) and `evidence/screenshots/atlas-data-explorer.png`, a view rendered from live Node-driver queries (not a screenshot of the Atlas web UI or the Compass GUI)
 - [x] No real secrets or private data — the rubric and submissions are synthetic (`scripts/sampleData.js`), only placeholder keys are used, and key-like strings are redacted in the evidence
 - [x] Explanation of what the model does vs what JavaScript/database logic enforces — see the [section below](#what-the-model-does-vs-what-javascript--mongodb-enforce)
 
@@ -27,6 +27,21 @@ Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-fl
 ![Second approval: HTTP 409](evidence/screenshots/04-repeat-approval-409.png)
 
 Demo video (33 s): [`evidence/demo.webm`](evidence/demo.webm) — open a submission, generate a draft, edit, approve, refresh.
+
+### Atlas run
+
+On 2026-12-12 the app was run against **MongoDB Atlas** (M0 cluster `ai-assignments`, ap-south-1, database
+`project_reviewer_w2a3`; `MONGO_URI=mongodb+srv://<user>:<password>@ai-assignments.<id>.mongodb.net/project_reviewer_w2a3`
+in the gitignored `server/.env`): `npm run evidence`, `npm run seed`, then `npm start` + the Vite client driven with
+Playwright (a new synthetic submission entered in the UI, AI draft, edit + approve, refresh). Screenshots:
+`atlas-run-01-ai-draft-saved-to-atlas.png`, `atlas-run-02-approved-in-atlas.png`, `atlas-run-03-approved-after-refresh.png`.
+Afterwards the database was queried live with the Node driver (collections, counts, `collection.indexes()`, newest
+documents) and rendered as an Atlas Data Explorer–style page — [`evidence/atlas-records.md`](evidence/atlas-records.md)
+has the same data as text. This is not the Atlas web UI or Compass: GUI apps could not be driven here.
+
+![Atlas data (driver-rendered view)](evidence/screenshots/atlas-data-explorer.png)
+
+![Atlas run: approved feedback stored in Atlas](evidence/screenshots/atlas-run-02-approved-in-atlas.png)
 
 ## Setup and run (Node 20+)
 
@@ -99,7 +114,7 @@ Latest run: `npm test` gave **12 tests, 12 pass, 0 fail**, and `npm run build` s
 
 ## Test evidence
 
-[`evidence/api-scenarios.md`](evidence/api-scenarios.md) currently comes from a **mock model run** (fake model, in-memory MongoDB). The student needs to re-run `npm run evidence` with a real `GEMINI_API_KEY`. They also need to capture dashboard screenshots: a draft, an edit followed by approval, the 409 error message, the page after a refresh, and the collections in Compass/Atlas.
+[`evidence/api-scenarios.md`](evidence/api-scenarios.md) comes from a **real Gemini run against MongoDB Atlas** (database `project_reviewer_w2a3`, emptied at the start with `EVIDENCE_FRESH_DB=1`). Dashboard screenshots (draft, edit + approval, the 409 message, the page after a refresh) are in `evidence/screenshots/`, and the Atlas collections are shown in `atlas-data-explorer.png` / [`atlas-records.md`](evidence/atlas-records.md).
 
 ## Brief requirements checklist (secondary)
 

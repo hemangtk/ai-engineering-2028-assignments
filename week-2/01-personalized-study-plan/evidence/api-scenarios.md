@@ -1,18 +1,18 @@
 # Assignment 01 — Personalized Study Plan: API evidence
 
 > **Real model run** (GEMINI_API_KEY set). Generated text differs between runs.
-> Database: in-memory MongoDB (mongodb-memory-server).
-> Generated: 2026-12-11T21:22:50.120Z
+> Database: MongoDB Atlas (M0, ap-south-1) — cluster `ai-assignments`, database `studypilot_w2a1` (credentials redacted). Collections were emptied at the start of the run (EVIDENCE_FRESH_DB=1).
+> Generated: 2026-12-11T22:18:26.256Z
 
 ## 1. Seed the React goal (Hooks, Routing, Redux; today + 4; 1.5 h; Beginner)
 
 **Seeded StudyGoal**
 ```json
 {
-  "_id": "6b1c69aaa19dcf4af24ce881",
+  "_id": "6b1c76b20db26a01b413d234",
   "subject": "React",
   "__v": 0,
-  "createdAt": "2026-12-11T21:22:50.122Z",
+  "createdAt": "2026-12-11T22:18:26.260Z",
   "deadline": "2026-12-15T00:00:00.000Z",
   "hoursPerDay": 1.5,
   "proficiency": "Beginner",
@@ -22,7 +22,7 @@
     "Routing",
     "Redux"
   ],
-  "updatedAt": "2026-12-11T21:22:50.122Z"
+  "updatedAt": "2026-12-11T22:18:26.260Z"
 }
 ```
 
@@ -36,18 +36,18 @@
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881"
+  "goalId": "6b1c76b20db26a01b413d234"
 }
 ```
 **Response** `HTTP 200`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
+  "goalId": "6b1c76b20db26a01b413d234",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc",
-  "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3190 chars total]"
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f",
+  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3918 chars total]"
 }
 ```
 **Model input trace** (roles, sizes, preview of non-system messages):
@@ -79,18 +79,18 @@
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881"
+  "goalId": "6b1c76b20db26a01b413d234"
 }
 ```
 **Response** `HTTP 200`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
+  "goalId": "6b1c76b20db26a01b413d234",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "previewId": "ede935d5-05eb-4e6f-ae94-9ec62dc762a2",
-  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1\nLearning Objectives: Understand foundational concepts of React Hooks (useState and useEffect).\nTime Allocation:\n- 45 min: Learn and experiment with useState and useEffect syntax and use cases.\n- 45 min: Practical Exercise - Build a simple counter and a data-fetching component.\nPractical Exercise: Create a React component that fetches a random joke from an API on button click and displays a loading state using useState and useEffect.\nRevision Activity: 10 min flashcard review of Hook rules (e.g., only call hooks at the top level).\n\nDay 2\nLearning Objectives: Master advanced/custom React Hooks (useContext and custom hooks).\nTime Allocation:\n- 45 m… [2607 chars total]"
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "previewId": "4dca3865-e0e3-41dd-a31d-d084356a2a16",
+  "generatedPlan": "StudyPlan: React (Beginner Level)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: Introduction to React Hooks (useState & useEffect)\n- Learning Objectives: Understand basic React concepts, learn how to manage state with useState, and handle side effects with useEffect.\n- Time Allocation:\n  - 45 min: Core concept study and reading documentation on useState and useEffect.\n  - 30 min: Practical exercise (Build a simple counter and data fetcher component).\n  - 15 min: Revision activity (Write a 3-sentence summary of when to use each hook).\n- Total Day Time: 1.5 hours\n\nDay 2: Advanced Hooks (useContext & useRef)\n- Learning Objectives: Learn how to manage global state without prop drilling using … [2535 chars total]"
 }
 ```
 **Model input trace** (roles, sizes, preview of non-system messages):
@@ -122,24 +122,24 @@
 **Request** `POST /api/plans/confirm`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3224 chars total]",
-  "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc"
+  "goalId": "6b1c76b20db26a01b413d234",
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3952 chars total]",
+  "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f"
 }
 ```
 **Response** `HTTP 201`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
+  "goalId": "6b1c76b20db26a01b413d234",
   "title": "AI Study Plan: React",
-  "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3224 chars total]",
+  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3952 chars total]",
   "source": "ai",
-  "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc",
+  "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f",
   "tasks": [],
-  "_id": "6b1c69afee2f2acc9b68b4d7",
-  "createdAt": "2026-12-11T21:22:55.846Z",
-  "updatedAt": "2026-12-11T21:22:55.846Z",
+  "_id": "6b1c76c1d885b07e80fb9a9b",
+  "createdAt": "2026-12-11T22:18:41.060Z",
+  "updatedAt": "2026-12-11T22:18:41.060Z",
   "__v": 0
 }
 ```
@@ -155,24 +155,24 @@ _Model was not called._
 **Request** `POST /api/plans/confirm`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3224 chars total]",
-  "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc"
+  "goalId": "6b1c76b20db26a01b413d234",
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3952 chars total]",
+  "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f"
 }
 ```
 **Response** `HTTP 200`
 ```json
 {
-  "_id": "6b1c69afee2f2acc9b68b4d7",
-  "goalId": "6b1c69aaa19dcf4af24ce881",
+  "_id": "6b1c76c1d885b07e80fb9a9b",
+  "goalId": "6b1c76b20db26a01b413d234",
   "title": "AI Study Plan: React",
-  "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3224 chars total]",
+  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3952 chars total]",
   "source": "ai",
-  "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc",
+  "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f",
   "tasks": [],
-  "createdAt": "2026-12-11T21:22:55.846Z",
-  "updatedAt": "2026-12-11T21:22:55.846Z",
+  "createdAt": "2026-12-11T22:18:41.060Z",
+  "updatedAt": "2026-12-11T22:18:41.060Z",
   "__v": 0
 }
 ```
@@ -188,18 +188,18 @@ _Model was not called._
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881"
+  "goalId": "6b1c76b20db26a01b413d234"
 }
 ```
 **Response** `HTTP 200`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
+  "goalId": "6b1c76b20db26a01b413d234",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "previewId": "e4d52f1b-57a4-40be-ab5d-2c61e240063d",
-  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1\nLearning Objectives: Understand React basics and core React Hooks (useState and useEffect).\nTime Allocation:\n- 15 min: Review what React Hooks are and why they are used.\n- 45 min: Study useState and useEffect with code examples.\n- 30 min: Practical exercise.\nPractical Exercise: Build a simple counter component that updates a state variable and logs messages to the console using useEffect on every render.\nRevision Activity: 10 min quiz on the rules of Hooks (only call Hooks at the top level).\nTotal Time: 1 hour 30 minutes\n\nDay 2\nLearning Objectives: Master advanced React Hooks (useContext and useRef).\nTime Allocation:\n- 15 min: Review Day 1 conce… [2800 chars total]"
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "previewId": "15d12001-6f37-483a-b8c7-d727bef7cd1f",
+  "generatedPlan": "StudyPilot AI Plan: React Mastery\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure, state management, and introduce the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review and reading about useState and component rendering.\n- 45 min: Practical exercise building a basic counter component.\nPractical Exercise: Create a counter component with increment, decrement, and reset buttons using useState.\nRevision Activity: 5-minute mental review of how state differs from regular variables in React.\nTotal Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffect)\nLearning Objectives: Learn side effects, data fetching, and lifecycle man… [2940 chars total]"
 }
 ```
 **Model input trace** (roles, sizes, preview of non-system messages):
@@ -221,7 +221,7 @@ _Model was not called._
 }
 ```
 
-**Request** `PATCH /api/goals/6b1c69aaa19dcf4af24ce881`
+**Request** `PATCH /api/goals/6b1c76b20db26a01b413d234`
 ```json
 {
   "hoursPerDay": 2
@@ -230,10 +230,10 @@ _Model was not called._
 **Response** `HTTP 200`
 ```json
 {
-  "_id": "6b1c69aaa19dcf4af24ce881",
+  "_id": "6b1c76b20db26a01b413d234",
   "subject": "React",
   "__v": 0,
-  "createdAt": "2026-12-11T21:22:50.122Z",
+  "createdAt": "2026-12-11T22:18:26.260Z",
   "deadline": "2026-12-15T00:00:00.000Z",
   "hoursPerDay": 2,
   "proficiency": "Beginner",
@@ -243,7 +243,7 @@ _Model was not called._
     "Routing",
     "Redux"
   ],
-  "updatedAt": "2026-12-11T21:22:58.580Z"
+  "updatedAt": "2026-12-11T22:18:53.321Z"
 }
 ```
 _Model was not called._
@@ -251,9 +251,9 @@ _Model was not called._
 **Request** `POST /api/plans/confirm`
 ```json
 {
-  "goalId": "6b1c69aaa19dcf4af24ce881",
-  "goalVersion": "2026-12-11T21:22:50.122Z",
-  "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1\nLearning Objectives: Understand React basics and core React Hooks (useState and useEffect).\nTime Allocation:\n- 15 min: Review what React Hooks are and why they are used.\n- 45 min: Study useState and useEffect with code examples.\n- 30 min: Practical exercise.\nPractical Exercise: Build a simple counter component that updates a state variable and logs messages to the console using useEffect on every render.\nRevision Activity: 10 min quiz on the rules of Hooks (only call Hooks at the top level).\nTotal Time: 1 hour 30 minutes\n\nDay 2\nLearning Objectives: Master advanced React Hooks (useContext and useRef).\nTime Allocation:\n- 15 min: Review Day 1 conce… [2800 chars total]"
+  "goalId": "6b1c76b20db26a01b413d234",
+  "goalVersion": "2026-12-11T22:18:26.260Z",
+  "generatedPlan": "StudyPilot AI Plan: React Mastery\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure, state management, and introduce the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review and reading about useState and component rendering.\n- 45 min: Practical exercise building a basic counter component.\nPractical Exercise: Create a counter component with increment, decrement, and reset buttons using useState.\nRevision Activity: 5-minute mental review of how state differs from regular variables in React.\nTotal Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffect)\nLearning Objectives: Learn side effects, data fetching, and lifecycle man… [2940 chars total]"
 }
 ```
 **Response** `HTTP 409`
@@ -269,18 +269,18 @@ _Model was not called._
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69b2ee2f2acc9b68b4e1"
+  "goalId": "6b1c76cdd885b07e80fb9aa5"
 }
 ```
 **Response** `HTTP 200`
 ```json
 {
-  "goalId": "6b1c69b2ee2f2acc9b68b4e1",
+  "goalId": "6b1c76cdd885b07e80fb9aa5",
   "days": 1,
   "availableHours": 1,
-  "goalVersion": "2026-12-11T21:22:58.590Z",
-  "previewId": "961f569c-25bd-42fc-9894-18a5c9b9f7e8",
-  "generatedPlan": "Day 1\n\nLearning Objectives:\n- Understand what a JavaScript closure is and how lexical scoping works.\n- Recognize basic use cases for closures (data privacy/state retention).\n\nTime Allocation:\n- 20 min: Core Concept Reading (Lexical scope, function execution context, and defining closures).\n- 20 min: Practical Exercise (Writing a basic counter function using closures).\n- 15 min: Self-Assessment & Revision (Reviewing code, explaining the closure concept in your own words).\n- 5 min: Wrap-up and summary.\n\nPractical Exercise:\n- Write a JavaScript function named createCounter that returns an inner function. Each time the inner function is invoked, it should increment and return a private count var… [1009 chars total]"
+  "goalVersion": "2026-12-11T22:18:53.387Z",
+  "previewId": "f4259ac7-7f38-42d7-a1b7-b150bf7d798f",
+  "generatedPlan": "Day 1\n\nLearning Objectives:\n- Understand what a closure is in JavaScript.\n- Learn how lexical scope works with functions.\n- Write a basic working example of a closure.\n\nTime Allocation:\n- 0 min - 20 min: Introduction to Lexical Scope and Closures (Core Concepts)\n- 20 min - 40 min: Practical Exercise (Writing and testing a basic closure)\n- 40 min - 50 min: Revision Activity (Reviewing code and explaining the concept aloud)\n- 50 min - 60 min: Self-Assessment (Answering quick conceptual questions)\n\nPractical Exercise:\nWrite a function called createCounter that uses a closure to maintain a private counter variable. It should return an inner function that increments and returns the counter each t… [1181 chars total]"
 }
 ```
 **Model input trace** (roles, sizes, preview of non-system messages):
@@ -307,7 +307,7 @@ _Model was not called._
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69b4ee2f2acc9b68b4e4"
+  "goalId": "6b1c76d7d885b07e80fb9aa8"
 }
 ```
 **Response** `HTTP 400`
@@ -321,7 +321,7 @@ _Model was not called._
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69b4ee2f2acc9b68b4e6"
+  "goalId": "6b1c76d7d885b07e80fb9aaa"
 }
 ```
 **Response** `HTTP 400`
@@ -367,7 +367,7 @@ _Model was not called._
 **Request** `POST /api/plans/preview`
 ```json
 {
-  "goalId": "6b1c69b2ee2f2acc9b68b4e1"
+  "goalId": "6b1c76cdd885b07e80fb9aa5"
 }
 ```
 **Response** `HTTP 502`
@@ -398,8 +398,8 @@ _Model was not called._
 **Request** `POST /api/plans/confirm`
 ```json
 {
-  "goalId": "6b1c69b2ee2f2acc9b68b4e1",
-  "goalVersion": "2026-12-11T21:22:58.590Z",
+  "goalId": "6b1c76cdd885b07e80fb9aa5",
+  "goalVersion": "2026-12-11T22:18:53.387Z",
   "generatedPlan": "   "
 }
 ```
@@ -420,13 +420,13 @@ _Model was not called._
 ```json
 [
   {
-    "_id": "6b1c69afee2f2acc9b68b4d7",
-    "goalId": "6b1c69aaa19dcf4af24ce881",
+    "_id": "6b1c76c1d885b07e80fb9a9b",
+    "goalId": "6b1c76b20db26a01b413d234",
     "title": "AI Study Plan: React",
-    "generatedPlan": "StudyPilot AI Study Plan: React (Beginner to Foundations)\nTotal Duration: 5 Days (7.5 Hours Total)\n\nDay 1: React Fundamentals & Introduction to Hooks\nLearning Objectives: Understand basic React component structure and learn the useState Hook.\nTime Allocation:\n- 45 min: Core concepts review (components, props, and introduction to useState).\n- 45 min: Practical exercise building a basic counter application using useState.\nPractical Exercise: Create a counter app with increment, decrement, and reset buttons using the useState Hook.\nRevision Activity: 10-minute flashcard review of component lifecycle basics and state declaration rules.\nTotal Day 1 Time: 1.5 hours\n\nDay 2: Advanced Hooks (useEffec… [3224 chars total]",
+    "generatedPlan": "StudyPilot AI Study Plan: React Mastery\n\nDay 1: Introduction to React Hooks (Foundations)\nLearning Objectives: Understand what hooks are, master useState for managing local component state, and learn useEffect for handling side effects.\nTime Allocation:\n- 45 min: Core concept study (useState syntax, updating state, useEffect dependency arrays).\n- 45 min: Practical Exercise (Build a simple counter and timer component using useState and useEffect).\nPractical Exercise: Create a React component with a button that increments a counter, and a timer that logs to the console every second using useEffect.\nRevision Activity: 10-minute quick-fire self-assessment quiz on the rules of hooks (e.g., never … [3952 chars total]",
     "source": "ai",
-    "previewId": "4d64ced5-bd52-49c4-99e3-0ad93de74efc",
-    "createdAt": "2026-12-11T21:22:55.846Z"
+    "previewId": "223c397d-d592-4c8b-b729-5c359c5abe0f",
+    "createdAt": "2026-12-11T22:18:41.060Z"
   }
 ]
 ```

@@ -2,10 +2,10 @@
 
 > **Real Gemini run** (GEMINI_API_KEY was set). Keys and URI credentials are redacted.
 
-Generated: 2026-12-11T21:21:44.407Z by `npm run evidence`. Synthetic data only.
+Generated: 2026-12-11T22:20:35.590Z by `npm run evidence`. Synthetic data only.
 Model input traces list roles, message counts and short previews of the synthetic user/assistant messages (system prompt omitted).
 
-Database: temporary in-memory MongoDB (no MONGO_URI set) — replace with a run against your own MongoDB.
+Database: MongoDB Atlas (M0, ap-south-1) — cluster `ai-assignments`, database `code_tutor_w3a3` (credentials redacted). Only the run-specific `ev-*` IDs below are created.
 
 ## Fresh ID, first successful turn
 
@@ -14,7 +14,7 @@ Database: temporary in-memory MongoDB (no MONGO_URI set) — replace with a run 
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "My preferred language is JavaScript. Explain closures briefly."
 }
 ```
@@ -23,15 +23,15 @@ Response: **HTTP 200**
 
 ```json
 {
-  "conversationId": "ev-mxjhr5jc-a",
-  "response": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. \n\nHere is a small, runnable example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is a variable in the outer scope\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Output: Hello, Alice\n```\n\nEven though `createGreeter` has finished running, the inner function still remembers `name` is `\"Alice\"`."
+  "conversationId": "ev-mxjjuug1-a",
+  "response": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. \n\nHere is a small, runnable example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is a variable in the outer scope\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Output: Hello, Alice\n```\n\nEven though `createGreeter` has finished running, the inner function still remembers the `name` variable (\"Alice\") because of a closure!"
 }
 ```
 
 Model input: 2 messages (history 0) — roles `system,user`
   - user: My preferred language is JavaScript. Explain closures briefly.
 
-**DB counts after A1 (expect 1 conversation, 2 messages):** `ev-mxjhr5jc-a`: conversations=1, messages=2 · `ev-mxjhr5jc-b`: conversations=0, messages=0
+**DB counts after A1 (expect 1 conversation, 2 messages):** `ev-mxjjuug1-a`: conversations=1, messages=2 · `ev-mxjjuug1-b`: conversations=0, messages=0
 
 ## Second turn with the same ID
 
@@ -40,7 +40,7 @@ Model input: 2 messages (history 0) — roles `system,user`
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "Which language do I prefer?"
 }
 ```
@@ -49,8 +49,8 @@ Response: **HTTP 200**
 
 ```json
 {
-  "conversationId": "ev-mxjhr5jc-a",
-  "response": "Based on our conversation history, your preferred language is JavaScript."
+  "conversationId": "ev-mxjjuug1-a",
+  "response": "You prefer JavaScript."
 }
 ```
 
@@ -59,7 +59,7 @@ Model input: 4 messages (history 2) — roles `system,user,assistant,user`
   - assistant: A closure is a function that remembers and has access to the variables…
   - user: Which language do I prefer?
 
-**DB counts after A2 (expect same conversation, 4 messages):** `ev-mxjhr5jc-a`: conversations=1, messages=4 · `ev-mxjhr5jc-b`: conversations=0, messages=0
+**DB counts after A2 (expect same conversation, 4 messages):** `ev-mxjjuug1-a`: conversations=1, messages=4 · `ev-mxjjuug1-b`: conversations=0, messages=0
 
 ## Restart backend and reuse the ID
 
@@ -70,7 +70,7 @@ Mongoose disconnected and reconnected, and a brand-new Express app was created (
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "Remind me what we discussed."
 }
 ```
@@ -79,8 +79,8 @@ Response: **HTTP 200**
 
 ```json
 {
-  "conversationId": "ev-mxjhr5jc-a",
-  "response": "Based on our conversation history, we discussed:\n1. Your preferred language (JavaScript).\n2. What a closure is, along with a small, runnable code example.\n3. Confirming your preferred language."
+  "conversationId": "ev-mxjjuug1-a",
+  "response": "Based on our conversation history, we discussed your preferred language (JavaScript) and I explained what closures are with a small, runnable example."
 }
 ```
 
@@ -88,7 +88,7 @@ Model input: 6 messages (history 4) — roles `system,user,assistant,user,assist
   - user: My preferred language is JavaScript. Explain closures briefly.
   - assistant: A closure is a function that remembers and has access to the variables…
   - user: Which language do I prefer?
-  - assistant: Based on our conversation history, your preferred language is JavaScri…
+  - assistant: You prefer JavaScript.
   - user: Remind me what we discussed.
 
 ## Different ID is isolated
@@ -98,7 +98,7 @@ Model input: 6 messages (history 4) — roles `system,user,assistant,user,assist
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-b",
+  "conversationId": "ev-mxjjuug1-b",
   "prompt": "Which language do I prefer?"
 }
 ```
@@ -107,15 +107,15 @@ Response: **HTTP 200**
 
 ```json
 {
-  "conversationId": "ev-mxjhr5jc-b",
-  "response": "Based on our conversation history, you have not stated a preferred language yet. However, I prefer to use JavaScript unless you let me know otherwise!"
+  "conversationId": "ev-mxjjuug1-b",
+  "response": "Based on our conversation history so far, you have not stated a preferred language. By default, I use JavaScript."
 }
 ```
 
 Model input: 2 messages (history 0) — roles `system,user`
   - user: Which language do I prefer?
 
-**DB counts after B1:** `ev-mxjhr5jc-a`: conversations=1, messages=6 · `ev-mxjhr5jc-b`: conversations=1, messages=2
+**DB counts after B1:** `ev-mxjjuug1-a`: conversations=1, messages=6 · `ev-mxjjuug1-b`: conversations=1, messages=2
 
 ## List conversations (latest activity first)
 
@@ -130,14 +130,14 @@ Response: **HTTP 200**
 ```json
 [
   {
-    "id": "ev-mxjhr5jc-b",
+    "id": "ev-mxjjuug1-b",
     "title": "Which language do I prefer?",
-    "updatedAt": "2026-12-11T21:21:48.977Z"
+    "updatedAt": "2026-12-11T22:21:13.081Z"
   },
   {
-    "id": "ev-mxjhr5jc-a",
+    "id": "ev-mxjjuug1-a",
     "title": "My preferred language is JavaScript. Explain closures briefly.",
-    "updatedAt": "2026-12-11T21:21:47.944Z"
+    "updatedAt": "2026-12-11T22:21:01.955Z"
   }
 ]
 ```
@@ -149,14 +149,14 @@ Model input: _no model call_
 ### Existing conversation (chronological)
 
 ```http
-GET /api/conversations/ev-mxjhr5jc-a/messages
+GET /api/conversations/ev-mxjjuug1-a/messages
 ```
 
 Response: **HTTP 200**
 
 ```json
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "messages": [
     {
       "role": "user",
@@ -164,7 +164,7 @@ Response: **HTTP 200**
     },
     {
       "role": "assistant",
-      "content": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. \n\nHere is a small, runnable example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is a variable in the outer scope\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Output: Hello, Alice\n```\n\nEven though `createGreeter` has finished running, the inner function still remembers `name` is `\"Alice\"`."
+      "content": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. \n\nHere is a small, runnable example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is a variable in the outer scope\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Output: Hello, Alice\n```\n\nEven though `createGreeter` has finished running, the inner function still remembers the `name` variable (\"Alice\") because of a closure!"
     },
     {
       "role": "user",
@@ -172,7 +172,7 @@ Response: **HTTP 200**
     },
     {
       "role": "assistant",
-      "content": "Based on our conversation history, your preferred language is JavaScript."
+      "content": "You prefer JavaScript."
     },
     {
       "role": "user",
@@ -180,7 +180,7 @@ Response: **HTTP 200**
     },
     {
       "role": "assistant",
-      "content": "Based on our conversation history, we discussed:\n1. Your preferred language (JavaScript).\n2. What a closure is, along with a small, runnable code example.\n3. Confirming your preferred language."
+      "content": "Based on our conversation history, we discussed your preferred language (JavaScript) and I explained what closures are with a small, runnable example."
     }
   ]
 }
@@ -191,7 +191,7 @@ Model input: _no model call_
 ### Unknown conversation
 
 ```http
-GET /api/conversations/ev-mxjhr5jc-unknown/messages
+GET /api/conversations/ev-mxjjuug1-unknown/messages
 ```
 
 Response: **HTTP 404**
@@ -227,7 +227,7 @@ Model input: _no model call_
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "  "
 }
 ```
@@ -268,7 +268,7 @@ Model input: _no model call_
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "This turn must not be stored."
 }
 ```
@@ -285,12 +285,12 @@ Model input: 8 messages (history 6) — roles `system,user,assistant,user,assist
   - user: My preferred language is JavaScript. Explain closures briefly.
   - assistant: A closure is a function that remembers and has access to the variables…
   - user: Which language do I prefer?
-  - assistant: Based on our conversation history, your preferred language is JavaScri…
+  - assistant: You prefer JavaScript.
   - user: Remind me what we discussed.
-  - assistant: Based on our conversation history, we discussed: 1. Your preferred lan…
+  - assistant: Based on our conversation history, we discussed your preferred languag…
   - user: This turn must not be stored.
 
-**DB counts after the failed call (A still 6 messages):** `ev-mxjhr5jc-a`: conversations=1, messages=6 · `ev-mxjhr5jc-b`: conversations=1, messages=2
+**DB counts after the failed call (A still 6 messages):** `ev-mxjjuug1-a`: conversations=1, messages=6 · `ev-mxjjuug1-b`: conversations=1, messages=2
 
 ## Database unavailable — controlled 500
 
@@ -299,7 +299,7 @@ Model input: 8 messages (history 6) — roles `system,user,assistant,user,assist
 ```http
 POST /api/tutor/chat
 {
-  "conversationId": "ev-mxjhr5jc-a",
+  "conversationId": "ev-mxjjuug1-a",
   "prompt": "Hello?"
 }
 ```
@@ -323,18 +323,18 @@ Conversation documents:
 ```json
 [
   {
-    "_id": "ev-mxjhr5jc-b",
+    "_id": "ev-mxjjuug1-b",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:48.977Z",
+    "createdAt": "2026-12-11T22:21:13.081Z",
     "title": "Which language do I prefer?",
-    "updatedAt": "2026-12-11T21:21:48.977Z"
+    "updatedAt": "2026-12-11T22:21:13.081Z"
   },
   {
-    "_id": "ev-mxjhr5jc-a",
+    "_id": "ev-mxjjuug1-a",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:46.106Z",
+    "createdAt": "2026-12-11T22:20:37.425Z",
     "title": "My preferred language is JavaScript. Explain closures briefly.",
-    "updatedAt": "2026-12-11T21:21:47.944Z"
+    "updatedAt": "2026-12-11T22:21:01.955Z"
   }
 ]
 ```
@@ -344,76 +344,76 @@ Message documents (content shortened):
 ```json
 [
   {
-    "_id": "6b1c696a78033150d7283d27",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c7735ea1cf03cb2537676",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "user",
     "content": "My preferred language is JavaScript. Explain closures briefly.",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:46.109Z",
-    "updatedAt": "2026-12-11T21:21:46.109Z"
+    "createdAt": "2026-12-11T22:20:37.492Z",
+    "updatedAt": "2026-12-11T22:20:37.492Z"
   },
   {
-    "_id": "6b1c696a78033150d7283d28",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c7735ea1cf03cb2537677",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "assistant",
     "content": "A closure is a function that remembers and has access to the variables in its ou…",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:46.109Z",
-    "updatedAt": "2026-12-11T21:21:46.109Z"
+    "createdAt": "2026-12-11T22:20:37.492Z",
+    "updatedAt": "2026-12-11T22:20:37.492Z"
   },
   {
-    "_id": "6b1c696b78033150d7283d30",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c7741ea1cf03cb253767f",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "user",
     "content": "Which language do I prefer?",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:47.027Z",
-    "updatedAt": "2026-12-11T21:21:47.027Z"
+    "createdAt": "2026-12-11T22:20:49.261Z",
+    "updatedAt": "2026-12-11T22:20:49.261Z"
   },
   {
-    "_id": "6b1c696b78033150d7283d31",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c7741ea1cf03cb2537680",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "assistant",
-    "content": "Based on our conversation history, your preferred language is JavaScript.",
+    "content": "You prefer JavaScript.",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:47.027Z",
-    "updatedAt": "2026-12-11T21:21:47.027Z"
+    "createdAt": "2026-12-11T22:20:49.261Z",
+    "updatedAt": "2026-12-11T22:20:49.261Z"
   },
   {
-    "_id": "6b1c696b78033150d7283d3b",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c774dea1cf03cb253768a",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "user",
     "content": "Remind me what we discussed.",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:47.945Z",
-    "updatedAt": "2026-12-11T21:21:47.945Z"
+    "createdAt": "2026-12-11T22:21:01.982Z",
+    "updatedAt": "2026-12-11T22:21:01.982Z"
   },
   {
-    "_id": "6b1c696b78033150d7283d3c",
-    "conversationId": "ev-mxjhr5jc-a",
+    "_id": "6b1c774dea1cf03cb253768b",
+    "conversationId": "ev-mxjjuug1-a",
     "role": "assistant",
-    "content": "Based on our conversation history, we discussed:\n1. Your preferred language (Jav…",
+    "content": "Based on our conversation history, we discussed your preferred language (JavaScr…",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:47.945Z",
-    "updatedAt": "2026-12-11T21:21:47.945Z"
+    "createdAt": "2026-12-11T22:21:01.982Z",
+    "updatedAt": "2026-12-11T22:21:01.982Z"
   },
   {
-    "_id": "6b1c696c78033150d7283d40",
-    "conversationId": "ev-mxjhr5jc-b",
+    "_id": "6b1c7759ea1cf03cb253768f",
+    "conversationId": "ev-mxjjuug1-b",
     "role": "user",
     "content": "Which language do I prefer?",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:48.977Z",
-    "updatedAt": "2026-12-11T21:21:48.977Z"
+    "createdAt": "2026-12-11T22:21:13.143Z",
+    "updatedAt": "2026-12-11T22:21:13.143Z"
   },
   {
-    "_id": "6b1c696c78033150d7283d41",
-    "conversationId": "ev-mxjhr5jc-b",
+    "_id": "6b1c7759ea1cf03cb2537690",
+    "conversationId": "ev-mxjjuug1-b",
     "role": "assistant",
-    "content": "Based on our conversation history, you have not stated a preferred language yet.…",
+    "content": "Based on our conversation history so far, you have not stated a preferred langua…",
     "__v": 0,
-    "createdAt": "2026-12-11T21:21:48.977Z",
-    "updatedAt": "2026-12-11T21:21:48.977Z"
+    "createdAt": "2026-12-11T22:21:13.143Z",
+    "updatedAt": "2026-12-11T22:21:13.143Z"
   }
 ]
 ```

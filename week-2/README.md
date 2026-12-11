@@ -27,4 +27,6 @@ Other commands:
 - `npm test` (in `server`) needs no key or database. It uses a fake model and mongodb-memory-server, which downloads a `mongod` binary on first run.
 - `npm run evidence` (in `server`) regenerates `evidence/api-scenarios.md`.
 
-The committed evidence files come from real-key runs (`gemini-3.5-flash-lite`, in-memory MongoDB). Each assignment also has UI screenshots in `evidence/screenshots/` and a short demo video `evidence/demo.webm`, captured from live local runs. Still open: screenshots of your own Atlas/Compass database.
+The committed evidence files come from real-key runs (`gemini-3.5-flash-lite`) against **MongoDB Atlas** (M0 cluster `ai-assignments`, ap-south-1; one database per app: `studypilot_w2a1`, `interview_prep_w2a2`, `project_reviewer_w2a3`). Each assignment also has UI screenshots in `evidence/screenshots/` and a short demo video `evidence/demo.webm` from live local runs (in-memory MongoDB), plus `atlas-run-*` screenshots of the real server + client running on Atlas.
+
+Atlas data: each assignment has `evidence/atlas-records.md` and `evidence/screenshots/atlas-data-explorer.png` — collections, document counts, indexes and sample documents queried live from Atlas with the Node driver and rendered as an Atlas Data Explorer–style page (not a screenshot of the Atlas web UI or the Compass GUI).

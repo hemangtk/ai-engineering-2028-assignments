@@ -6,7 +6,7 @@ on its own (it is identical to `../01-memory-enabled-tutor/server`).
 
 ## Submission checklist (Week 3)
 
-- [ ] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the multi-chat milestone; commit/tag it (student action)
+- [x] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the multi-chat milestone; tagged week3-01..03 (see git tags)
 - [x] Code, package manifests, `.env.example`, `.gitignore`, README with run instructions and API contract — `client/`, `server/`, this README
 - [x] At least two conversation IDs and New Chat — UUIDs from `crypto.randomUUID()` in [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md); `newChat()` in `client/src/App.jsx`
 - [x] Memory-enabled behaviour per ID (server side) — [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md)
@@ -109,7 +109,7 @@ the ID/prompt, and stores turns only after success. Isolation is enforced by IDs
 
 ## Test evidence
 
-`npm run evidence` (in `server/`) replays the requests the React client sends (one UUID per chat) and writes [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md), followed by the list of manual browser checks. The committed file is a **mock-model run**.
+`npm run evidence` (in `server/`) replays the requests the React client sends (one UUID per chat) and writes [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md), followed by the list of manual browser checks. The committed file is a **real Gemini run** (`gemini-3.5-flash-lite`).
 
 Automated backend tests use a fake model. The student must capture with a real `GEMINI_API_KEY`:
 Network-tab screenshots showing the same UUID across two requests in chat A and a different UUID

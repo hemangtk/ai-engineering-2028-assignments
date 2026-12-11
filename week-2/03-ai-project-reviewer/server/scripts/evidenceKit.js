@@ -4,6 +4,10 @@
 //   - Uses the real Gemini model if GEMINI_API_KEY is set, otherwise a fake one
 //     (the file is then clearly labelled "Mock model run").
 //   - Uses MONGO_URI / MONGODB_URI if set, otherwise an in-memory MongoDB.
+//     EVIDENCE_FRESH_DB=1 empties this app's collections first (only use it on
+//     a database dedicated to this assignment).
+//   - Real model calls are spaced (EVIDENCE_MODEL_GAP_MS, default 12000) and a
+//     failed call is retried once after 60 s (free-tier rate limits).
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
@@ -32,6 +36,19 @@ function shorten(value) {
 
 const json = (value) => "```json\n" + redact(JSON.stringify(shorten(value), null, 2)) + "\n```";
 
+/** Human-readable database label (never contains credentials). */
+export function describeDatabase(uri) {
+  if (!uri) return "in-memory MongoDB (mongodb-memory-server)";
+  const dbName = mongoose.connection.name;
+  if (/\.mongodb\.net/i.test(uri)) {
+    const cluster = uri.match(/@([^./]+)\./)?.[1] ?? "cluster";
+    return `MongoDB Atlas (M0, ap-south-1) — cluster \`${cluster}\`, database \`${dbName}\` (credentials redacted)`;
+  }
+  return `configured MONGO_URI, database \`${dbName}\` (credentials redacted)`;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 export async function startEvidence({ title, fakeReply }) {
   const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
   let memoryServer = null;
@@ -43,12 +60,16 @@ export async function startEvidence({ title, fakeReply }) {
     await mongoose.connect(memoryServer.getUri());
   }
   await Promise.all(Object.values(mongoose.models).map((m) => m.init()));
+  const freshDb = Boolean(uri && process.env.EVIDENCE_FRESH_DB === "1");
+  if (freshDb) await Promise.all(Object.values(mongoose.models).map((m) => m.deleteMany({})));
 
   const realModel = Boolean(process.env.GEMINI_API_KEY);
   const fake = { reply: fakeReply, async invoke(messages) { return { text: await fake.reply(messages) }; } };
   const base = realModel ? getLlm() : fake;
   let traces = [];
   let failNext = false;
+  const gap = Number(process.env.EVIDENCE_MODEL_GAP_MS ?? 12000);
+  let lastCall = 0;
   // Recording wrapper: logs roles and sizes of what the model receives.
   setLlm({
     async invoke(messages) {
@@ -58,7 +79,19 @@ export async function startEvidence({ title, fakeReply }) {
         preview: m.role === "system" ? "(system prompt)" : m.content.slice(0, 300),
       })));
       if (failNext) { failNext = false; throw new Error("Simulated provider failure"); }
-      return base.invoke(messages);
+      if (!realModel) return base.invoke(messages);
+      for (let attempt = 1; ; attempt++) {
+        const wait = lastCall + gap - Date.now();
+        if (wait > 0) await sleep(wait);
+        lastCall = Date.now();
+        try {
+          return await base.invoke(messages);
+        } catch (err) {
+          if (attempt >= 2) throw err;
+          console.warn("Model call failed, retrying in 60 s:", err.message);
+          await sleep(60000);
+        }
+      }
     },
   });
 
@@ -68,7 +101,7 @@ export async function startEvidence({ title, fakeReply }) {
     realModel
       ? "> **Real model run** (GEMINI_API_KEY set). Generated text differs between runs."
       : "> **Mock model run (no GEMINI_API_KEY)** — model replies come from a fake model. Re-run `npm run evidence` with a real key to replace this file.",
-    `> Database: ${uri ? "configured MONGO_URI (credentials redacted)" : "in-memory MongoDB (mongodb-memory-server)"}.`,
+    `> Database: ${describeDatabase(uri)}.${freshDb ? " Collections were emptied at the start of the run (EVIDENCE_FRESH_DB=1)." : ""}`,
     `> Generated: ${new Date().toISOString()}`,
     "",
   ];

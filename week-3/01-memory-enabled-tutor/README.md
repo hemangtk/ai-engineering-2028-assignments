@@ -13,7 +13,7 @@ The stage routes are kept only so the milestones can be compared; the real API i
 
 ## Submission checklist (Week 3)
 
-- [ ] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the Array/Map milestone; commit/tag it (student action)
+- [x] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the Array/Map milestone; tagged week3-01..03 (see git tags)
 - [x] Code, package manifest, `.env.example`, `.gitignore`, README with run instructions and API contract — `server/`, this README
 - [x] Stateless vs memory-enabled behaviour — [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md) (Stage 1 vs Stage 3), test `STAGE 1 stateless`
 - [x] At least two conversation IDs — `chat-a` / `chat-b` in [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md), test `chat A and chat B are isolated`
@@ -143,7 +143,7 @@ Current automated result: `npm test` → **19 tests, 19 pass, 0 fail** (6 memory
 
 ## Test evidence
 
-`npm run evidence` replays the scenarios with supertest and writes sanitized request/response pairs and model-input traces (roles, counts, short synthetic previews; keys redacted) to [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md). The committed file is a **mock-model run**; re-run it with your key to replace it.
+`npm run evidence` replays the scenarios with supertest and writes sanitized request/response pairs and model-input traces (roles, counts, short synthetic previews; keys redacted) to [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md). The committed file is a **real Gemini run** (`gemini-3.5-flash-lite`); re-run it with your key to regenerate it.
 
 Automated tests use a **fake model** injected with `setLlm()`, so they prove the application
 logic (validation, history selection, isolation, failure handling) but not Gemini's wording.
@@ -162,15 +162,15 @@ Brief requirements:
 - [x] Store both messages only after a successful non-empty response — `appendTurn` after `generateText`; tests `provider failure ...`, `empty model output ...`
 - [x] Validate IDs and prompts (400) and provider failure (502) — `utils/validation.js`, `app.js` error handler; tests
 - [x] Clear one conversation without affecting others; no cross-conversation history — `DELETE /api/tutor/conversations/:id`; test `DELETE clears only the selected conversation`
-- [x] Terminal trace comparing model inputs per stage, sanitized — `utils/trace.js`, `npm run demo:array` — [ ] capture terminal screenshot with a real key (student action)
+- [x] Terminal trace comparing model inputs per stage, sanitized — `utils/trace.js`, `npm run demo:array` — [x] terminal screenshot of the real-key server's `[trace]` lines (stateless stage history=0 vs tutor history=2): `evidence/screenshots/12-terminal-trace-log.png`
 - [x] Bonus: dependency-free unit tests for the memory service with Node's test runner — `tests/memory.service.test.js`
 
 Acceptance tests:
-- [x] Chat A recalls JavaScript (model receives the earlier turn) — test `model input = ...` — [ ] live answer wording check (student action)
-- [x] Chat B recalls Python, not A's information — test `chat A and chat B are isolated` — [ ] live check (student action)
+- [x] Chat A recalls JavaScript (model receives the earlier turn) — test `model input = ...` — [x] live check with real Gemini: "You prefer JavaScript." (`evidence/screenshots/02-chat-a-recalls-same-id.png`)
+- [x] Chat B recalls Python, not A's information — test `chat A and chat B are isolated` — [x] live check with real Gemini: "You prefer Python!" (`evidence/screenshots/04-chat-b-recalls-python-never-javascript.png`)
 - [x] Simplify previous example uses previous assistant message — test `follow-up can use the previous assistant message`
 - [x] Clear chat A → next A request has empty history — test `DELETE clears only ...`
 - [x] Chat B after clearing A unaffected — same test
-- [x] Restart backend → Map histories disappear — module-level `Map` in RAM; unit test `clearing everything simulates a restart` — [ ] real restart demo (student action)
+- [x] Restart backend → Map histories disappear — module-level `Map` in RAM; unit test `clearing everything simulates a restart` — [x] real stop/start of `npm start`: chat B no longer knows its language (`evidence/screenshots/10-chat-b-after-a-real-server-restart.png`)
 - [x] Missing ID / empty prompt → 400 — test `missing ID, bad ID characters and empty prompt return 400`
 - [x] Model failure → successful-turn history unchanged — test `provider failure returns 502 and leaves history unchanged`

@@ -27,7 +27,9 @@ await Message.syncIndexes();
 report.note(
   memoryServer
     ? "Database: temporary in-memory MongoDB (no MONGO_URI set) — replace with a run against your own MongoDB."
-    : "Database: MONGO_URI from .env (credentials redacted). Only the run-specific `ev-*` IDs below are created.",
+    : /\.mongodb\.net/i.test(uri)
+      ? `Database: MongoDB Atlas (M0, ap-south-1) — cluster \`${uri.match(/@([^./]+)\./)?.[1] ?? "cluster"}\`, database \`${mongoose.connection.name}\` (credentials redacted). Only the run-specific \`ev-*\` IDs below are created.`
+      : `Database: MONGO_URI from .env, database \`${mongoose.connection.name}\` (credentials redacted). Only the run-specific \`ev-*\` IDs below are created.`,
 );
 
 // Run-specific IDs so repeated runs against a real database do not collide.

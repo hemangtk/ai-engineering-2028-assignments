@@ -25,10 +25,10 @@ cd 01-memory-enabled-tutor/server && cp .env.example .env && npm install && npm 
 
 See each folder's README for the API contract, test scenarios, "model vs code" responsibilities, limitations and the submission checklist.
 
-## Student actions still required
+## Evidence status
 
-- Put your own `GEMINI_API_KEY` (and `MONGO_URI` for 03) in `server/.env` — never commit it.
-- Re-run `npm run evidence` in each server with real credentials to replace the mock-model evidence files.
-- Done: Postman-style and browser screenshots (real restart, 502 state, two chat IDs, refresh behaviour) are in each `evidence/screenshots/`, with demo videos for 02 and 03. They were captured from live local runs with `gemini-3.5-flash-lite` and an in-memory MongoDB.
-- Still to do: MongoDB Compass/Atlas screenshots from your own database.
-- Commit/tag each folder as a labeled Week 3 milestone.
+- `GEMINI_API_KEY` (and `MONGO_URI` for 03) live only in the gitignored `server/.env`.
+- Done: `npm run evidence` in each server was run with a real key (`gemini-3.5-flash-lite`); 03's evidence ran against **MongoDB Atlas** (M0 cluster `ai-assignments`, ap-south-1, database `code_tutor_w3a3`).
+- Done: Postman-style and browser screenshots (real restart, 502 state, two chat IDs, refresh behaviour) are in each `evidence/screenshots/`, with demo videos for 02 and 03 (live local runs, in-memory MongoDB).
+- Done: 03 on Atlas — `atlas-run-*` screenshots (including a real server process restart reopening history from Atlas) and an Atlas data view (`evidence/atlas-records.md`, `evidence/screenshots/atlas-data-explorer.png`) queried live with the Node driver, showing the `{ conversationId: 1, createdAt: 1, _id: 1 }` index. It is a driver-rendered view, not a screenshot of the Atlas web UI or the Compass GUI.
+- Milestones: tagged week3-01..03 (see git tags).
