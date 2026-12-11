@@ -10,11 +10,23 @@ The model is stateless: every call gets the saved profile (and the question/answ
 - [x] Source code, package manifests (`server/`, `client/` + lockfiles), `.gitignore`, `server/.env.example`, setup README with API contracts — this file
 - [x] At least five tested scenarios, including negative cases — [Test scenarios](#test-scenarios) (automated in `server/test/interview.api.test.js`)
 - [x] Sanitized request/response evidence — [`evidence/api-scenarios.md`](evidence/api-scenarios.md) from `npm run evidence` (**currently a mock model run**)
-- [ ] Real-key evidence and UI screenshots (Profiles, Practice, History after refresh) — re-run `npm run evidence` with `GEMINI_API_KEY` set (student action)
+- [x] Real-key evidence and UI screenshots (Profiles, Practice, History after refresh) — 7 screenshots in [`evidence/screenshots/`](evidence/screenshots/) (profile created, questions for Beginner vs Advanced, correct and incorrect answer reviews, questionCount 400, history after refresh) and a 33 s demo video [`evidence/demo.webm`](evidence/demo.webm). See [Screenshots](#screenshots).
 - [x] Evidence of MongoDB persistence — document counts and a stored `AnswerReview` in `evidence/api-scenarios.md` (in-memory MongoDB)
-- [ ] Evidence of real model invocation and persistence in your own database (student action)
+- [ ] Evidence of real model invocation and persistence in your own database (student action) — the screenshots use a real Gemini key but an in-memory MongoDB, not your own Atlas/local database
 - [x] No real secrets or private data — placeholders only; synthetic profiles; evidence redacts key-like strings
 - [x] Explanation of what the model does vs what JavaScript/database logic enforces — [section below](#what-the-model-does-vs-what-javascript--mongodb-enforce)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` and an in-memory MongoDB (mongodb-memory-server). The real server (`npm start`, real key) and the Vite client (`npm run dev`) were driven with Playwright in Chrome; the dark caption in each image says what the step shows.
+
+![Generated questions (Beginner profile)](evidence/screenshots/02-generated-questions-beginner.png)
+
+![Incorrect answer identified](evidence/screenshots/05-answer-review-incorrect.png)
+
+![History after refresh](evidence/screenshots/07-history-after-refresh.png)
+
+Demo video (33 s): [`evidence/demo.webm`](evidence/demo.webm) — generate questions, review an answer, history after refresh.
 
 ## Setup and run (Node 20+)
 

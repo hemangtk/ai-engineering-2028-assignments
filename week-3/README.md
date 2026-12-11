@@ -29,5 +29,6 @@ See each folder's README for the API contract, test scenarios, "model vs code" r
 
 - Put your own `GEMINI_API_KEY` (and `MONGO_URI` for 03) in `server/.env` — never commit it.
 - Re-run `npm run evidence` in each server with real credentials to replace the mock-model evidence files.
-- Capture Postman / browser Network-tab / MongoDB Compass screenshots listed in each README (real restart, 502 state, two chat IDs, refresh behaviour).
+- Done: Postman-style and browser screenshots (real restart, 502 state, two chat IDs, refresh behaviour) are in each `evidence/screenshots/`, with demo videos for 02 and 03. They were captured from live local runs with `gemini-3.5-flash-lite` and an in-memory MongoDB.
+- Still to do: MongoDB Compass/Atlas screenshots from your own database.
 - Commit/tag each folder as a labeled Week 3 milestone.

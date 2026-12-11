@@ -27,4 +27,4 @@ Other commands:
 - `npm test` (in `server`) needs no key or database. It uses a fake model and mongodb-memory-server, which downloads a `mongod` binary on first run.
 - `npm run evidence` (in `server`) regenerates `evidence/api-scenarios.md`.
 
-The evidence files currently committed are **mock model runs**. Re-run them with a real `GEMINI_API_KEY` and add screenshots before submitting.
+The committed evidence files come from real-key runs (`gemini-3.5-flash-lite`, in-memory MongoDB). Each assignment also has UI screenshots in `evidence/screenshots/` and a short demo video `evidence/demo.webm`, captured from live local runs. Still open: screenshots of your own Atlas/Compass database.

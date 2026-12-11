@@ -11,8 +11,20 @@ on its own (it is identical to `../01-memory-enabled-tutor/server`).
 - [x] At least two conversation IDs and New Chat — UUIDs from `crypto.randomUUID()` in [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md); `newChat()` in `client/src/App.jsx`
 - [x] Memory-enabled behaviour per ID (server side) — [evidence/multi-chat-scenarios.md](evidence/multi-chat-scenarios.md)
 - [x] At least five test cases incl. invalid input and failed responses — scenario table below; 400/502 in the evidence file; 19 backend tests
-- [ ] Sanitized **browser** evidence (Network tab: same UUID per chat, switching, disabled controls, 502 error state, refresh) with a real key — listed at the end of the evidence file (student action)
+- [x] Sanitized **browser** evidence (same UUID per chat, switching, disabled controls, 502 error state, refresh) with a real key — 8 screenshots in [`evidence/screenshots/`](evidence/screenshots/) and a 36 s demo video [`evidence/demo.webm`](evidence/demo.webm). The request IDs come from a network panel built from Playwright's request log rather than a DevTools Network-tab screenshot. See [Screenshots](#screenshots).
 - [x] Remaining limits explained: RAM lifetime, authorization, concurrent turns, growing context — [Limitations](#limitations)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` (this milestone has no database: server memory is an in-RAM Map). The real server (`npm start`, real key) and the Vite client were driven with Playwright in Chrome. The dark panel at the bottom left lists the `/api` requests Playwright saw, with the `conversationId` each one sent. For the 502 case the server was restarted with `GEMINI_MODEL` set to a non-existent model so the real Gemini call fails.
+
+![Chat A: two requests with the same UUID](evidence/screenshots/01-chat-a-two-turns-same-uuid.png)
+
+![Chat B: different UUID, no access to A](evidence/screenshots/03-chat-b-isolated-from-a.png)
+
+![502 error state](evidence/screenshots/07-502-error-state.png)
+
+Demo video (36 s): [`evidence/demo.webm`](evidence/demo.webm) — two chats, separate UUIDs, switching back restores the transcript.
 
 ## Setup and run (Node 20+)
 
@@ -117,10 +129,10 @@ Brief requirements:
 - [x] Bonus: delete chat (local + server memory for that ID) — `deleteChat()`
 
 Acceptance tests:
-- [x] New chat A, two messages → same UUID in both requests (by design: ID created once in `newChat`) — [ ] Network-tab screenshot (student action)
-- [x] New chat B → new ID, blank transcript — `newChat()` — [ ] screenshot (student action)
-- [x] Question in B referring only to A → no A history supplied — backend test `chat A and chat B are isolated` — [ ] live check (student action)
-- [x] Switch back to A → transcript restored, follow-ups use A ID — `selectChat()` — [ ] screenshot (student action)
+- [x] New chat A, two messages → same UUID in both requests (by design: ID created once in `newChat`) — [x] screenshot `01-chat-a-two-turns-same-uuid.png`
+- [x] New chat B → new ID, blank transcript — `newChat()` — [x] screenshot `02-new-chat-b-blank.png`
+- [x] Question in B referring only to A → no A history supplied — backend test `chat A and chat B are isolated` — [x] live check `03-chat-b-isolated-from-a.png`
+- [x] Switch back to A → transcript restored, follow-ups use A ID — `selectChat()` — [x] screenshots `04-switch-back-to-a-restored.png`, `06-follow-up-uses-chat-a-id.png`
 - [x] Switch during loading → blocked — disabled buttons + `selectChat()` guard
-- [x] Backend returns 502 → error visible, no fabricated response — `send()` catch — [ ] screenshot (student action)
+- [x] Backend returns 502 → error visible, no fabricated response — `send()` catch — [x] screenshot `07-502-error-state.png`
 - [x] Refresh → list disappears, no persistence claimed — plain React state; documented above

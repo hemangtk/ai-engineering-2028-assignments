@@ -10,11 +10,23 @@ and **explicitly approves** it. Approved feedback is stored separately from the 
 - [x] Source code, package manifests (`server/`, `client/` + lockfiles), `.gitignore`, `server/.env.example`, setup README with API contracts (this file)
 - [x] At least five tested scenarios, including negative cases — see [Test scenarios](#test-scenarios); automated in `server/test/reviewer.api.test.js`
 - [x] Sanitized request/response evidence — [`evidence/api-scenarios.md`](evidence/api-scenarios.md), produced by `npm run evidence` (**currently a mock model run**)
-- [ ] Real-key evidence and dashboard screenshots: draft generation, edit and approve, the 409 on a second approval, and a refresh (student action)
+- [x] Real-key evidence and dashboard screenshots: draft generation, edit and approve, the 409 on a second approval, and a refresh — 7 screenshots in [`evidence/screenshots/`](evidence/screenshots/) and a 33 s demo video [`evidence/demo.webm`](evidence/demo.webm). See [Screenshots](#screenshots).
 - [x] Evidence of MongoDB persistence — document counts and the submission status after approval are in `evidence/api-scenarios.md` (in-memory MongoDB)
-- [ ] Evidence of real model invocation and persistence in your own database (student action)
+- [ ] Evidence of real model invocation and persistence in your own database (student action) — the screenshots use a real Gemini key but an in-memory MongoDB, not your own Atlas/local database
 - [x] No real secrets or private data — the rubric and submissions are synthetic (`scripts/sampleData.js`), only placeholder keys are used, and key-like strings are redacted in the evidence
 - [x] Explanation of what the model does vs what JavaScript/database logic enforces — see the [section below](#what-the-model-does-vs-what-javascript--mongodb-enforce)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` and an in-memory MongoDB (mongodb-memory-server). The real server (`npm start`, real key) and the Vite client (`npm run dev`) were driven with Playwright in Chrome; the dark caption in each image says what the step shows. The repeat-approval 409 was produced by opening the same submission in a second tab before approving, approving in the first tab, then approving again in the second.
+
+![AI draft generated](evidence/screenshots/02-ai-draft-generated.png)
+
+![Edited and approved](evidence/screenshots/03-edited-and-approved.png)
+
+![Second approval: HTTP 409](evidence/screenshots/04-repeat-approval-409.png)
+
+Demo video (33 s): [`evidence/demo.webm`](evidence/demo.webm) — open a submission, generate a draft, edit, approve, refresh.
 
 ## Setup and run (Node 20+)
 
@@ -106,5 +118,5 @@ Latest run: `npm test` gave **12 tests, 12 pass, 0 fail**, and `npm run build` s
   - [x] missing rubric or submission → 404
   - [x] refresh persists
   - [x] injection kept as data (prompt design)
-  - [ ] feedback mentions the supplied evidence (student action, real key)
-  - [ ] summary-only reply invents nothing (student action, real key)
+  - [x] feedback mentions the supplied evidence (real key: `evidence/screenshots/02-ai-draft-generated.png`)
+  - [x] summary-only reply invents nothing (real key: `evidence/screenshots/05-summary-only-draft.png` lists the missing evidence instead)

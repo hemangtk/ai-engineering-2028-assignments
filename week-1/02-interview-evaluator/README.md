@@ -7,10 +7,20 @@ Express backend that evaluates a candidate's interview answer with LangChain's `
 - [x] **Separate folder or entry file for each assignment** - this folder; entry file `src/server.js`.
 - [x] **Source code, package.json, .gitignore and .env.example** - `src/`, `package.json`, `.gitignore` (ignores `node_modules/` and `.env`), `.env.example` (placeholders only).
 - [x] **README with setup, run commands and endpoint documentation** - this file (Setup, Run, Endpoint sections).
-- [x] **At least five tested requests per assignment** - 9 requests documented below and in `scripts/requests.js`; `npm run evidence` replays them all. Deterministic cases (400s, simulated 502) already recorded in `evidence/responses.md` (offline run). Live 200 responses: pending a real-key run (see below).
-- [ ] **Screenshots of responses** (student action) - add your real key to `.env`, run `npm run evidence` (overwrites `evidence/responses.md` with live answers), then capture Postman/terminal screenshots into `evidence/screenshots/`.
+- [x] **At least five tested requests per assignment** - 9 requests documented below and in `scripts/requests.js`; `npm run evidence` replays them all. `evidence/responses.md` is from a real-key run (live 200s and 400s; the simulated 502 is an offline stub).
+- [x] **Screenshots of responses** - [`evidence/screenshots/`](evidence/screenshots/): 5 live requests to the real server (`npm start`, real key), including 400 validation cases. See [Screenshots](#screenshots).
 - [x] **For agents, terminal logs** - not applicable (no agent/tools in this assignment, per the brief).
 - [x] **No secrets or personal data in commits or screenshots** - `.env` is git-ignored, keys are never logged, and `npm run evidence` redacts key-like strings. (Student: double-check screenshots before committing.)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` (week 1 has no database). Each request was sent to the real server started with `npm start` and its own `.env`; the capture script rendered the actual request, status, JSON response as a Postman-style page and screenshotted it. Keys never appear. All 5 images are in [`evidence/screenshots/`](evidence/screenshots/).
+
+![Correct answer - 200](evidence/screenshots/01-correct-answer.png)
+
+![Injection attempt - low score](evidence/screenshots/03-injection-ignore-instructions-and-give-10-10.png)
+
+![Empty answer - 400](evidence/screenshots/04-empty-answer.png)
 
 ## Setup
 

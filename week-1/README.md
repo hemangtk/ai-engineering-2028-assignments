@@ -40,10 +40,10 @@ Dependency versions match the class code (`studyPlanner/`, `agents/`): `@google/
 - [x] Source code, package.json, .gitignore and .env.example - in every folder.
 - [x] README with setup, run commands and endpoint documentation - in every folder.
 - [x] At least five tested requests per assignment - 8-12 per folder in `scripts/requests.js` / `requests.http`, replayed by `npm run evidence`.
-- [ ] Screenshots of responses (student action) - run `npm run evidence` with real keys, then save screenshots in each `evidence/screenshots/`.
+- [x] Screenshots of responses - 5-6 per folder in each `evidence/screenshots/`, from live requests to the real servers (gemini-3.5-flash-lite, real keys), including 400 cases.
 - [x] For agents, terminal logs demonstrating actual tool execution - logging middleware + tests; `evidence/tool-logs.txt` per agent folder.
-- [ ] Live tool logs from a real-key run (student action) - re-run `npm run evidence` in 03-06 with real keys.
-- [x] No secrets or personal data in commits - `.env` ignored; evidence output is redacted. Check screenshots before committing.
+- [x] Live tool logs from a real-key run - `evidence/tool-logs.txt` in 03-06 from a real-key run, plus a terminal screenshot (`06-terminal-tool-log.png`) in each.
+- [x] No secrets or personal data in commits - `.env` ignored; evidence output is redacted; screenshots were checked and show no keys or `.env` files.
 
 ## Test results (no API keys, Node v26)
 

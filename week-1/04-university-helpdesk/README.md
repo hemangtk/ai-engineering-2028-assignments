@@ -7,11 +7,21 @@ LangChain agent that answers university questions by calling **one custom tool**
 - [x] **Separate folder or entry file for each assignment** - this folder; entry file `src/server.js`.
 - [x] **Source code, package.json, .gitignore and .env.example** - `src/`, `package.json`, `.gitignore` (ignores `node_modules/` and `.env`), `.env.example` (placeholders only).
 - [x] **README with setup, run commands and endpoint documentation** - this file (Setup, Run, Endpoint sections).
-- [x] **At least five tested requests per assignment** - 9 requests documented below and in `scripts/requests.js`; `npm run evidence` replays them all. Deterministic cases (400s, simulated 502) already recorded in `evidence/responses.md` (offline run). Live 200 responses: pending a real-key run (see below).
-- [ ] **Screenshots of responses** (student action) - add your real key to `.env`, run `npm run evidence` (overwrites `evidence/responses.md` with live answers), then capture Postman/terminal screenshots into `evidence/screenshots/`.
+- [x] **At least five tested requests per assignment** - 9 requests documented below and in `scripts/requests.js`; `npm run evidence` replays them all. `evidence/responses.md` is from a real-key run (live 200s and 400s; the simulated 502 is an offline stub).
+- [x] **Screenshots of responses** - [`evidence/screenshots/`](evidence/screenshots/): 5 live requests to the real server (`npm start`, real key), including 400 validation cases, plus the server's terminal tool log. See [Screenshots](#screenshots).
 - [x] **For agents, terminal logs demonstrating actual tool execution** - every real tool run is logged as `[tool] -> <name> args=...` by `src/lib/toolLogger.js` (proved by `test/app.test.js`); `npm run evidence` captures the server's lines per request into `evidence/tool-logs.txt`.
-- [ ] **Live tool-execution log from a real run** (student action) - re-run `npm run evidence` with real keys so `evidence/tool-logs.txt` shows real Gemini-chosen tool calls; optionally screenshot the terminal.
+- [x] **Live tool-execution log from a real run** - `evidence/tool-logs.txt` is from a real-key `npm run evidence` run; each request screenshot shows the `[tool]` lines the server printed for it, and `evidence/screenshots/06-terminal-tool-log.png` shows the whole terminal.
 - [x] **No secrets or personal data in commits or screenshots** - `.env` is git-ignored, keys are never logged, and `npm run evidence` redacts key-like strings. (Student: double-check screenshots before committing.)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` (week 1 has no database). Each request was sent to the real server started with `npm start` and its own `.env`; the capture script rendered the actual request, status, JSON response and the server's stdout lines for that request as a Postman-style page and screenshotted it. Keys never appear. All 6 images are in [`evidence/screenshots/`](evidence/screenshots/).
+
+![Two topics - two tool calls](evidence/screenshots/02-exams-and-fees-two-topics.png)
+
+![Empty prompt - 400](evidence/screenshots/05-empty-prompt.png)
+
+![Terminal tool log](evidence/screenshots/06-terminal-tool-log.png)
 
 ## Setup
 

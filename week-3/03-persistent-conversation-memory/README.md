@@ -9,12 +9,25 @@ client (Assignment 02's UI) reopens saved chats after a browser refresh.
 - [ ] Existing course submission repository with clearly labeled Week 3 milestones — this folder is the MongoDB milestone; 01 (Array/Map) and 02 (UI) stay separate; commit/tag it (student action)
 - [x] Code, package manifests, `.env.example`, `.gitignore`, README with run instructions and API contracts — `server/`, `client/`, this README
 - [x] Memory-enabled behaviour and at least two conversation IDs — [evidence/persistence-scenarios.md](evidence/persistence-scenarios.md) (`ev-*-a`, `ev-*-b`)
-- [x] Restart persistence — "Restart backend and reuse the ID" in the evidence file (disconnect/reconnect + new app instance); test `restart: new app instance ...` — [ ] real stop/start of `npm run dev` with a real key (student action)
+- [x] Restart persistence — "Restart backend and reuse the ID" in the evidence file (disconnect/reconnect + new app instance); test `restart: new app instance ...` — [x] real stop/start of the server process (`npm start`) with a real key and the same MongoDB: `evidence/screenshots/04-reopened-after-server-restart.png`, `05-follow-up-after-restart-uses-history.png`
 - [x] New Chat — `client/src/App.jsx` `newChat()` (bonus client)
 - [x] At least five test cases incl. invalid input and failed responses — 13 automated tests; evidence file has 400, 404, 502 and DB-down 500 cases
 - [x] Synthetic database records and explanation of history retrieval/transformation — "Synthetic database records" section of the evidence file; [History retrieval](#how-history-is-retrieved-and-turned-into-model-messages) below
-- [ ] Sanitized Postman/browser evidence and Compass/Atlas screenshots from a **real-key, real-database** run — run `npm run evidence` with `GEMINI_API_KEY` and `MONGO_URI` set (student action)
+- [x] Sanitized browser evidence from a **real-key** run — 8 screenshots in [`evidence/screenshots/`](evidence/screenshots/) (two chats, reopen after refresh, reopen after server restart, follow-up uses stored history, 502 not saved, backend down) and a 33 s demo video [`evidence/demo.webm`](evidence/demo.webm). See [Screenshots](#screenshots).
+- [ ] Compass/Atlas screenshots from a **real-database** run (student action) — the screenshots above use an in-memory MongoDB, so there is no Compass/Atlas view yet
 - [x] Remaining limits explained: authorization, concurrent turns, growing context (RAM lifetime is solved here; see Limitations)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` and an in-memory MongoDB (mongodb-memory-server). The real server (`npm start`, real key) and the Vite client (`npm run dev`) were driven with Playwright in Chrome; the dark caption in each image says what the step shows. The same in-memory MongoDB instance stayed up while the backend process was stopped and started, so the restart screenshots show real persistence across server restarts. The bottom-left panel lists the `/api` requests Playwright saw. For the 502 case the server was restarted with `GEMINI_MODEL` set to a non-existent model.
+
+![Chats reopen after a page refresh](evidence/screenshots/03-reopened-after-page-refresh.png)
+
+![Chats reopen after a server restart](evidence/screenshots/04-reopened-after-server-restart.png)
+
+![502: turn not saved](evidence/screenshots/06-502-error-not-saved.png)
+
+Demo video (33 s): [`evidence/demo.webm`](evidence/demo.webm) — open saved chats, new chat, server restart, reopen.
 
 ## Setup and run (Node 20+)
 

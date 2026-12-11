@@ -17,10 +17,20 @@ The stage routes are kept only so the milestones can be compared; the real API i
 - [x] Code, package manifest, `.env.example`, `.gitignore`, README with run instructions and API contract — `server/`, this README
 - [x] Stateless vs memory-enabled behaviour — [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md) (Stage 1 vs Stage 3), test `STAGE 1 stateless`
 - [x] At least two conversation IDs — `chat-a` / `chat-b` in [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md), test `chat A and chat B are isolated`
-- [x] Restart behaviour (Map is lost) — simulated in the evidence file; [ ] real stop/start demo with screenshot (student action)
+- [x] Restart behaviour (Map is lost) — simulated in the evidence file; [x] real stop/start with screenshot: `evidence/screenshots/10-chat-b-after-a-real-server-restart.png`
 - [x] At least five test cases incl. invalid input and failed responses — 19 automated tests; [evidence/tutor-scenarios.md](evidence/tutor-scenarios.md) has 400 and 502 cases
-- [ ] Sanitized Postman/terminal evidence from a **real-key** run — re-run `npm run evidence` with `GEMINI_API_KEY` set and take Postman screenshots (student action)
+- [x] Sanitized Postman/terminal evidence from a **real-key** run — 11 Postman-style request screenshots (chat A/B recall, stateless stage, clear 204, 400s, real restart, forced 502) and a terminal `[trace]` screenshot in [`evidence/screenshots/`](evidence/screenshots/). See [Screenshots](#screenshots).
 - [x] Remaining limits explained: RAM lifetime, authorization, concurrent turns, growing context — [Limitations](#limitations)
+
+## Screenshots
+
+Screenshots were captured on 2026-12-12 from live local runs with `gemini-3.5-flash-lite` (no database: memory is an in-RAM Map). Each request went to the real server (`npm start`, real key); the capture script rendered the actual request, response and the server's `[trace]` lines as a Postman-style page. The server was really stopped and started for the restart case, and restarted with `GEMINI_MODEL` set to a non-existent model to force a real 502 (the key was unchanged). Keys never appear.
+
+![Chat A recalls (history=2)](evidence/screenshots/02-chat-a-recalls-same-id.png)
+
+![After a real restart: memory gone](evidence/screenshots/10-chat-b-after-a-real-server-restart.png)
+
+![Terminal trace log](evidence/screenshots/12-terminal-trace-log.png)
 
 ## Setup and run (Node 20+)
 
